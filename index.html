@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F3F5F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Training · Therapie &amp; Training</title>
+<style>
+:root {
+  --p: #1A6AFF; --p-tief: #154073; --cyan: #23B4EA; --p-weich: rgba(26, 106, 255, .11); --p-text: #1557D6;
+  --bg: #F3F5F9; --karte: #FFFFFF; --feld: #EEF1F6; --feld2: #E3E7EE; --t: #0E1526; --t2: #5F6B7E; --t3: #9AA3B2; --l: #E7EAF0;
+  --ok: #16A34A; --gelb: #E79A0B; --rot: #E5484D; --rot-weich: rgba(229, 72, 77, .12); --gelb-weich: rgba(231, 154, 11, .14); --ok-weich: rgba(22, 163, 74, .12);
+  --schatten: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 20px rgba(16, 24, 40, .06);
+  --leiste: rgba(255, 255, 255, .78); --leiste-rand: rgba(16, 24, 40, .06); --knopf2: #0E1526; --knopf2-t: #fff;
+  --oben: env(safe-area-inset-top); --unten: env(safe-area-inset-bottom);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --p: #3B82FF; --p-weich: rgba(59, 130, 255, .18); --p-text: #6EA4FF;
+    --bg: #000000; --karte: #111317; --feld: #1D2026; --feld2: #282C33; --t: #F4F6F9; --t2: #9AA3B2; --t3: #646C7A; --l: #22252B;
+    --schatten: none; --leiste: rgba(30, 32, 37, .82); --leiste-rand: rgba(255, 255, 255, .06); --knopf2: #F4F6F9; --knopf2-t: #000;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--t); font: 16px/1.42 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input, textarea, select { font: inherit; color: var(--t); }
+main { max-width: 640px; margin: 0 auto; padding: calc(10px + var(--oben)) 16px calc(120px + var(--unten)); }
+body[data-seite="workout"] main { padding-top: calc(64px + var(--oben)); }
+body[data-seite="workout"] .toast { top: calc(66px + var(--oben)); }
+svg { display: block; }
+.ic { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; }
+.ic svg { width: 100%; height: 100%; }
+
+/* Kopfzeile */
+.kopfzeile { display: flex; align-items: center; gap: 10px; height: 44px; }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: #fff; padding: 3px; box-shadow: var(--schatten); }
+.kopfzeile .rechts { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--feld); display: grid; place-items: center; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--t2); border: 0; }
+.rundknopf { width: 36px; height: 36px; border-radius: 50%; background: var(--feld); border: 0; display: grid; place-items: center; color: var(--t); }
+.rundknopf .ic { width: 20px; height: 20px; }
+h1.gross { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -.025em; margin: 14px 0 4px; }
+.titelzeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pille { display: inline-flex; align-items: center; gap: 6px; background: var(--feld); color: var(--t2); border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 600; white-space: nowrap; border: 0; }
+.pille.blau { background: var(--p-weich); color: var(--p-text); }
+.pille.gruen { background: var(--ok-weich); color: var(--ok); }
+h2.abschnitt { font-size: 20px; font-weight: 800; letter-spacing: -.015em; margin: 26px 2px 10px; }
+h3.block { font-size: 19px; font-weight: 800; letter-spacing: -.015em; margin: 26px 2px 10px; }
+.unterzeile { color: var(--t2); font-size: 15px; }
+
+/* Wochenstreifen */
+.streifen { display: grid; grid-template-columns: 22px repeat(7, 1fr) 22px; align-items: center; margin: 14px -6px 4px; }
+.streifen .pfeil { border: 0; background: none; color: var(--t3); padding: 0; height: 40px; display: grid; place-items: center; }
+.streifen .pfeil .ic { width: 18px; height: 18px; }
+.tagknopf { border: 0; background: none; padding: 4px 0 6px; display: grid; justify-items: center; gap: 4px; }
+.tagknopf .wt { font-size: 11px; font-weight: 600; color: var(--t3); }
+.tagknopf .nr { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; font-weight: 700; }
+.tagknopf.heute .nr { color: var(--p-text); }
+.tagknopf.an .nr { background: var(--p); color: #fff; }
+.tagknopf .punkt { width: 5px; height: 5px; border-radius: 50%; background: transparent; }
+.tagknopf .punkt.geplant { background: var(--t3); }
+.tagknopf .punkt.fertig { background: var(--p); }
+.tagknopf.zukunft .nr { color: var(--t2); }
+.tagknopf.an.zukunft .nr { color: #fff; }
+
+/* Karten */
+.karte { background: var(--karte); border-radius: 18px; padding: 14px 16px; margin: 10px 0; box-shadow: var(--schatten); }
+.karte.flach { box-shadow: none; border: 1px solid var(--l); }
+.wk { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; border: 0; background: var(--karte); border-radius: 18px; padding: 12px 14px; margin: 10px 0; box-shadow: var(--schatten); }
+.wk .zeichen { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--cyan), var(--p-tief)); display: grid; place-items: center; color: #fff; }
+.wk .zeichen .ic { width: 24px; height: 24px; }
+.wk b { display: block; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.wk small { display: block; color: var(--t2); font-size: 13px; margin-top: 2px; }
+.wk .rechts { display: flex; align-items: center; gap: 6px; color: var(--t3); }
+.leerzeile { color: var(--t2); font-size: 15px; padding: 10px 2px; }
+.fortschritt { display: flex; align-items: center; gap: 14px; }
+.ring { width: 46px; height: 46px; flex: none; }
+.fortschritt b { display: block; font-size: 15px; }
+.fortschritt span { color: var(--t2); font-size: 13px; }
+
+/* Hinweiskarten (Zustimmung, Check-in, Morgen-Schmerz) */
+.hinweiskarte { background: var(--karte); border-radius: 18px; padding: 16px; margin: 12px 0; box-shadow: var(--schatten); border: 1.5px solid var(--p-weich); }
+.hinweiskarte.warn { border-color: var(--rot-weich); }
+.hinweiskarte .kopf { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+.hinweiskarte .kopf .ic { color: var(--p); width: 22px; height: 22px; margin-top: 1px; }
+.hinweiskarte b { font-size: 16px; }
+.hinweiskarte p { margin: 0 0 10px; color: var(--t2); font-size: 14.5px; }
+.knopfreihe { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+/* Skala 0–10 */
+.skala { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; margin: 6px 0 2px; }
+.skala button { border: 0; background: var(--feld); border-radius: 9px; height: 36px; font-weight: 700; font-size: 14px; padding: 0; }
+.skala button.an { background: var(--p); color: #fff; }
+.skala-text { display: flex; justify-content: space-between; color: var(--t3); font-size: 12px; }
+.frage { font-size: 15px; font-weight: 600; margin-top: 14px; }
+
+/* Knöpfe */
+.knopf { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 999px; background: var(--p); color: #fff; font-weight: 700; font-size: 16px; padding: 14px 18px; margin: 12px 0 0; }
+.knopf.hell { background: var(--feld); color: var(--t); }
+.knopf.dunkel { background: var(--knopf2); color: var(--knopf2-t); }
+.knopf.klein { padding: 10px 14px; font-size: 15px; margin: 0; }
+.knopf .ic { width: 18px; height: 18px; }
+.textknopf { border: 0; background: none; color: var(--p-text); font-weight: 600; font-size: 14px; padding: 6px 0; display: inline-flex; gap: 6px; align-items: center; }
+.textknopf .ic { width: 16px; height: 16px; }
+.unten-fix { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + var(--unten)); background: linear-gradient(to top, var(--bg) 65%, transparent); z-index: 8; }
+.unten-fix .knopf { max-width: 608px; margin: 0 auto; box-shadow: 0 8px 24px rgba(26, 106, 255, .28); }
+
+/* Übersicht vor dem Start */
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+.notizkarte { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.notizkarte .zeichen { width: 40px; height: 40px; border-radius: 12px; background: var(--feld); display: grid; place-items: center; color: var(--t2); }
+.notizkarte .zeichen .ic { width: 20px; height: 20px; }
+.notizkarte b { display: block; font-size: 15px; }
+.notizkarte p { margin: 2px 0 0; font-size: 14.5px; color: var(--t2); white-space: pre-line; }
+.ue-zeile { display: grid; grid-template-columns: 52px 1fr 24px; gap: 12px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 8px 0; }
+.ue-zeile + .ue-zeile { border-top: 1px solid var(--l); }
+.ue-zeile b { display: block; font-size: 15.5px; font-weight: 650; line-height: 1.25; }
+.ue-zeile small { display: block; font-size: 13px; color: var(--t2); margin-top: 2px; }
+.ue-zeile .ic { color: var(--t3); width: 18px; height: 18px; }
+.daumen { width: 52px; height: 52px; border-radius: 12px; background: #fff; border: 1px solid var(--l); overflow: hidden; display: grid; place-items: center; color: var(--t3); padding: 0; flex: none; }
+.daumen img { width: 100%; height: 100%; object-fit: contain; display: block; -webkit-touch-callout: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.daumen .ic { width: 22px; height: 22px; }
+
+/* Workout */
+.wk-leiste { position: fixed; top: 0; left: 0; right: 0; z-index: 10; padding: var(--oben) 10px 0; background: var(--leiste); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid var(--leiste-rand); }
+.wk-leiste .innen { max-width: 640px; margin: 0 auto; height: 54px; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+.wk-leiste .mitte { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.wk-leiste .mitte .ic { width: 22px; height: 22px; color: var(--p); }
+.wk-leiste button { border: 0; background: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.wk-leiste button .ic { width: 24px; height: 24px; }
+.kennzahlen { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 6px 0 4px; }
+.kennzahlen div { background: var(--karte); border-radius: 14px; padding: 10px 12px; box-shadow: var(--schatten); }
+.kennzahlen small { display: block; color: var(--t2); font-size: 12px; font-weight: 600; }
+.kennzahlen b { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.kennzahlen b span { font-size: 12px; color: var(--t2); font-weight: 600; margin-left: 2px; }
+.datumhinweis { font-size: 13px; color: var(--t2); margin: 8px 2px 0; }
+.ue { background: var(--karte); border-radius: 18px; padding: 14px 14px 10px; margin: 10px 0; box-shadow: var(--schatten); }
+.ue .ue-kopf { display: grid; grid-template-columns: 52px 1fr 34px; gap: 12px; align-items: start; }
+.ue .name { font-size: 16.5px; font-weight: 750; line-height: 1.25; }
+.ue .zeile2 { color: var(--t2); font-size: 13.5px; margin-top: 2px; }
+.ue .gruppe { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--p-text); margin-bottom: 2px; }
+.ue .altinfo { font-size: 12.5px; color: var(--gelb); font-weight: 700; margin-bottom: 2px; }
+.ue .mehr { border: 0; background: none; width: 34px; height: 34px; display: grid; place-items: center; color: var(--t2); border-radius: 50%; }
+.ue .trainer { margin: 10px 0 0; font-size: 14px; }
+.ue .trainer small { display: block; color: var(--t3); font-size: 12px; font-weight: 600; }
+.ue .trainer div { color: var(--t); white-space: pre-line; }
+.ue .vorgabe { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.satztab { margin-top: 12px; display: grid; gap: 6px; }
+.satzzeile { display: grid; grid-template-columns: 20px 48px repeat(var(--n), minmax(0, 1fr)) 36px; gap: 6px; align-items: center; }
+.satzzeile.kopf span { font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--t3); text-transform: uppercase; text-align: center; white-space: nowrap; overflow: visible; }
+.satzzeile.kopf span.links { text-align: left; }
+.satzzeile.kopf button { border: 0; background: none; padding: 0; font: inherit; color: inherit; display: inline-flex; gap: 2px; align-items: center; justify-content: center; width: 100%; }
+.satzzeile.kopf .ic { width: 11px; height: 11px; }
+.satzzeile .nr { font-size: 14px; font-weight: 700; color: var(--t2); text-align: center; }
+.satzzeile .vorher { font-size: 10.5px; line-height: 1.2; color: var(--t3); text-align: center; font-variant-numeric: tabular-nums; }
+.satzzeile input { width: 100%; height: 36px; border: 0; border-radius: 10px; background: var(--feld); text-align: center; font-size: 16px; font-weight: 650; padding: 0 2px; outline: none; -moz-appearance: textfield; font-variant-numeric: tabular-nums; }
+.satzzeile input:focus { box-shadow: 0 0 0 2px var(--p) inset; }
+.satzzeile input::placeholder { color: var(--t3); font-weight: 500; }
+.satzzeile.ok input { background: var(--p-weich); }
+.satzzeile input.sz-g { background: var(--ok-weich); color: var(--ok); }
+.satzzeile input.sz-a { background: var(--gelb-weich); color: var(--gelb); }
+.satzzeile input.sz-r { background: var(--rot-weich); color: var(--rot); }
+.hk { width: 36px; height: 32px; border-radius: 10px; border: 0; background: var(--feld); display: grid; place-items: center; color: var(--t3); padding: 0; }
+.hk .ic { width: 18px; height: 18px; }
+.hk.ok { background: var(--p); color: #fff; }
+.satzzeile.kopf .hk { height: 24px; background: none; }
+.ue-aktionen { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 6px; }
+.ue-aktionen .trenner { width: 1px; height: 16px; background: var(--l); }
+.tauschhinweis { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: var(--feld); border-radius: 12px; padding: 9px 12px; margin-top: 8px; color: var(--t2); font-size: 13.5px; text-align: left; }
+.tauschhinweis .ic { width: 16px; height: 16px; color: var(--p); }
+.schmerzwarnung { background: var(--rot-weich); color: var(--rot); border-radius: 12px; padding: 9px 12px; margin-top: 8px; font-size: 13.5px; font-weight: 600; }
+textarea { width: 100%; border: 0; border-radius: 14px; background: var(--feld); padding: 12px 14px; font-size: 16px; min-height: 84px; resize: vertical; outline: none; }
+textarea:focus { box-shadow: 0 0 0 2px var(--p) inset; }
+.feldname { display: block; font-size: 13px; font-weight: 600; color: var(--t2); margin: 0 0 6px 2px; }
+
+/* Ausdauer */
+.au-balken { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin: 12px 0 4px; }
+.au-balken i { flex: 1; border-radius: 4px; min-width: 4px; }
+.au-schritt { display: grid; grid-template-columns: 5px 1fr auto 36px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--l); }
+.au-schritt .strich { align-self: stretch; border-radius: 3px; }
+.au-schritt .was { font-weight: 650; font-size: 15px; }
+.au-schritt .was small { font-weight: 500; color: var(--t2); margin-left: 6px; }
+.au-schritt .ziel { font-size: 13px; color: var(--t2); }
+.au-schritt .lang { font-weight: 750; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.au-schritt.ok .was { color: var(--p-text); }
+.werte { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 8px; margin-top: 12px; }
+.werte label { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--t3); text-align: center; }
+.werte input { width: 100%; height: 38px; border: 0; border-radius: 10px; background: var(--feld); text-align: center; font-size: 16px; font-weight: 650; margin-top: 4px; outline: none; }
+.werte input:focus { box-shadow: 0 0 0 2px var(--p) inset; }
+
+/* Pausen-Timer */
+.pause { position: fixed; left: 12px; right: 12px; bottom: calc(12px + var(--unten)); z-index: 12; max-width: 616px; margin: 0 auto; display: grid; grid-template-columns: 40px 1fr auto auto 48px; gap: 8px; align-items: center; background: var(--leiste); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border: 1px solid var(--leiste-rand); border-radius: 999px; padding: 6px 6px 6px 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
+.pause small { display: block; color: var(--rot); font-size: 11px; font-weight: 700; line-height: 1; }
+.pause b { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.pause .klein { border: 0; background: var(--feld); border-radius: 999px; padding: 8px 12px; font-weight: 700; font-size: 14px; }
+.pause .weiter { border: 0; background: var(--knopf2); color: var(--knopf2-t); border-radius: 999px; height: 40px; display: grid; place-items: center; }
+.pause .weiter .ic { width: 20px; height: 20px; }
+
+/* Untere Leiste */
+.leiste { position: fixed; left: 0; right: 0; bottom: calc(10px + var(--unten)); z-index: 9; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; padding: 0 16px; }
+.leiste > * { pointer-events: auto; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: min(340px, 100%); background: var(--leiste); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border: 1px solid var(--leiste-rand); border-radius: 999px; padding: 5px; box-shadow: 0 10px 30px rgba(16, 24, 40, .14); }
+.tabs button { border: 0; background: none; border-radius: 999px; height: 46px; display: grid; justify-items: center; align-content: center; gap: 1px; color: var(--t2); }
+.tabs button .ic { width: 22px; height: 22px; }
+.tabs button span.t { font-size: 10.5px; font-weight: 650; }
+.tabs button.an { background: var(--p-weich); color: var(--p-text); }
+.minileiste { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; width: min(420px, 100%); background: var(--leiste); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border: 1px solid var(--leiste-rand); border-radius: 18px; padding: 7px 8px 7px 8px; box-shadow: 0 10px 30px rgba(16, 24, 40, .14); text-align: left; }
+.minileiste .zeichen { width: 36px; height: 36px; border-radius: 10px; background: var(--p); color: #fff; display: grid; place-items: center; }
+.minileiste .zeichen .ic { width: 18px; height: 18px; }
+.minileiste b { display: block; font-size: 14px; line-height: 1.2; }
+.minileiste small { color: var(--t2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+/* Blätter (Bottom Sheets) */
+.schleier { position: fixed; inset: 0; background: rgba(5, 10, 20, .45); z-index: 30; display: flex; align-items: flex-end; justify-content: center; animation: ein .18s ease-out; }
+@keyframes ein { from { opacity: 0; } }
+@keyframes hoch { from { transform: translateY(40px); opacity: .4; } }
+.blatt { background: var(--karte); width: 100%; max-width: 560px; border-radius: 24px 24px 0 0; padding: 8px 18px calc(22px + var(--unten)); max-height: 92vh; overflow-y: auto; animation: hoch .22s cubic-bezier(.2, .8, .2, 1); }
+@media (min-width: 640px) { .schleier { align-items: center; } .blatt { border-radius: 24px; } }
+.blatt .griff { width: 38px; height: 5px; border-radius: 3px; background: var(--feld2); margin: 0 auto 8px; }
+.blatt .blattkopf { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; margin-bottom: 8px; }
+.blatt .blattkopf h2 { margin: 0; text-align: center; font-size: 17px; font-weight: 750; }
+.blatt p { color: var(--t2); font-size: 15px; }
+.menue button { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: var(--feld); padding: 14px 16px; font-size: 16px; font-weight: 600; text-align: left; }
+.menue button:first-child { border-radius: 14px 14px 0 0; } .menue button:last-child { border-radius: 0 0 14px 14px; } .menue button:only-child { border-radius: 14px; }
+.menue button + button { border-top: 1px solid var(--l); }
+.menue button.rot { color: var(--rot); }
+.menue .ic { width: 20px; height: 20px; }
+.bilder { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 4px; }
+.bilder figure { margin: 0; position: relative; }
+.bilder img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 14px; display: block; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.bilder figure::after { content: ""; position: absolute; inset: 0 0 20px 0; }
+.bilder figcaption { font-size: 12px; color: var(--t2); text-align: center; margin-top: 4px; }
+.segment { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--feld); border-radius: 12px; padding: 3px; margin: 8px 0 12px; }
+.segment button { border: 0; background: none; border-radius: 9px; padding: 7px; font-size: 13.5px; font-weight: 650; color: var(--t2); }
+.segment button.an { background: var(--karte); color: var(--t); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.diagramm { background: var(--feld); border-radius: 16px; padding: 12px 12px 8px; }
+.diagramm .wert { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+.diagramm .wert span { font-size: 15px; color: var(--t2); font-weight: 600; margin-left: 3px; }
+.diagramm small { display: block; color: var(--t3); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.diagramm .unter { color: var(--t2); font-size: 13px; }
+.diagramm svg { width: 100%; height: auto; margin-top: 8px; overflow: visible; }
+
+/* Listen (Aktivität, Verlauf) */
+.liste { background: var(--karte); border-radius: 18px; box-shadow: var(--schatten); overflow: hidden; margin: 10px 0; }
+.liste .eintrag { display: grid; grid-template-columns: 1fr auto 18px; gap: 10px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 12px 16px; }
+.liste .eintrag + .eintrag { border-top: 1px solid var(--l); }
+.liste .eintrag b { display: block; font-size: 15px; font-weight: 650; }
+.liste .eintrag small { display: block; color: var(--t2); font-size: 13px; margin-top: 1px; }
+.liste .eintrag .wert { text-align: right; font-weight: 750; font-size: 15px; font-variant-numeric: tabular-nums; }
+.liste .eintrag .wert small { font-weight: 500; }
+.liste .eintrag > .ic { color: var(--t3); width: 16px; height: 16px; }
+.kacheln { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.kacheln div { background: var(--karte); border-radius: 16px; padding: 12px; box-shadow: var(--schatten); }
+.kacheln b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kacheln small { color: var(--t2); font-size: 12px; font-weight: 600; }
+.tagdetail .zeile { padding: 8px 0; border-top: 1px solid var(--l); font-size: 14.5px; }
+.tagdetail .zeile b { display: block; font-size: 15px; }
+.tagdetail .zeile span { color: var(--t2); }
+
+/* Übertragung */
+.uebertragung { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 13.5px; color: var(--t2); margin: 14px 0 4px; text-align: center; }
+.uebertragung i { width: 8px; height: 8px; border-radius: 50%; background: var(--t3); flex: none; }
+.uebertragung.ok i { background: var(--ok); } .uebertragung.warte i { background: var(--gelb); } .uebertragung.fehler { color: var(--rot); } .uebertragung.fehler i { background: var(--rot); }
+.erkl h3 { font-size: 15px; margin: 14px 0 4px; }
+.erkl p { margin: 0; font-size: 15px; color: var(--t2); }
+.erkl p + p { margin-top: 8px; }
+footer { text-align: center; font-size: 12px; color: var(--t3); margin-top: 28px; }
+.leer { text-align: center; padding: 80px 16px; color: var(--t2); }
+.toast { position: fixed; left: 50%; top: calc(14px + var(--oben)); transform: translateX(-50%); z-index: 40; background: var(--knopf2); color: var(--knopf2-t); border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .2); animation: ein .2s; max-width: calc(100% - 32px); text-align: center; }
+.toast.rot { background: var(--rot); color: #fff; }
+.popup ol { padding-left: 22px; margin: 10px 0; color: var(--t); }
+.popup li { margin: 8px 0; }
+.popup .sym { display: inline-flex; vertical-align: middle; border: 1px solid var(--l); border-radius: 6px; padding: 2px 4px; }
+.popup .wichtig { background: var(--p-weich); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="leiste"></div>
+<div id="pause"></div>
+<noscript><p class="leer">Bitte JavaScript aktivieren, um den Trainingsplan zu sehen.</p></noscript>
+<script>
+document.addEventListener("contextmenu", (ev) => { if (ev.target.closest(".bilder, .daumen")) ev.preventDefault(); });
+document.addEventListener("dragstart", (ev) => { if (ev.target.closest(".bilder, .daumen")) ev.preventDefault(); });
+"use strict";
+(() => {
+  // ---------------------------------------------------------------------------
+  // Grundlagen
+  // ---------------------------------------------------------------------------
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  const app = $("#app");
+  const NS = "tt.";
+  const speicher = {
+    ok: true,
+    get(k, standard) {
+      try { const v = localStorage.getItem(NS + k); return v === null ? standard : JSON.parse(v); }
+      catch (e) { this.ok = false; return standard; }
+    },
+    set(k, v) {
+      try { localStorage.setItem(NS + k, JSON.stringify(v)); return true; }
+      catch (e) { this.ok = false; return false; }
+    },
+    weg(k) { try { localStorage.removeItem(NS + k); } catch (e) {} },
+  };
+  function el(tag, attrs = {}, ...kinder) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === "text") n.textContent = v;
+      else if (k === "class") n.className = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kinder.flat()) if (k !== null && k !== undefined && k !== false) n.append(k);
+    return n;
+  }
+  // Symbole (feste Zeichenketten, keine Nutzerdaten)
+  const S = (p, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const IC = {
+    training: S('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+    aktivitaet: S('<path d="M5 20V12M12 20V5M19 20v-9"/>', 2.4),
+    praxis: S('<path d="M20.8 8.6c0 5.3-8.8 11.4-8.8 11.4S3.2 13.9 3.2 8.6A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.2z"/>'),
+    zurueck: S('<path d="m15 18-6-6 6-6"/>', 2.4), runter: S('<path d="m6 9 6 6 6-6"/>', 2.4), rechts: S('<path d="m9 18 6-6-6-6"/>', 2.4),
+    punkte: S('<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>'),
+    uhr: S('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M12 2.5V6"/>'),
+    haken: S('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 2.6), plus: S('<path d="M12 5v14M5 12h14"/>', 2.2),
+    trend: S('<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'), play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2a1 1 0 0 0 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8z"/></svg>',
+    flagge: S('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'), x: S('<path d="M18 6 6 18M6 6l12 12"/>', 2.4),
+    info: S('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'), tausch: S('<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>'),
+    bild: S('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>'),
+    notiz: S('<path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4"/>'), hantel: S('<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>', 2.2),
+    weiter: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.6v12.8c0 .8.9 1.3 1.6.8L13 13v5.4c0 .8.9 1.3 1.6.8l8-6.4a1 1 0 0 0 0-1.6l-8-6.4c-.7-.5-1.6 0-1.6.8V11L4.6 4.8C3.9 4.3 3 4.8 3 5.6z"/></svg>',
+    senden: S('<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>'), handy: S('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>'),
+    schmerz: S('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'), loeschen: S('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+    stift: S('<path d="M4 20h4L19 9l-4-4L4 16z"/>'), kalender: S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  };
+  const ic = (name) => { const n = el("span", { class: "ic", "aria-hidden": "true" }); n.innerHTML = IC[name] || ""; return n; };
+
+  const heute = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const datumText = (iso) => { const [y, m, d] = iso.split("-"); return `${d}.${m}.${y}`; };
+  const tageZwischen = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+  const zahl = (x) => String(x).replace(".", ",");
+  const plusTage = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  const WT_BUCHSTABE = ["M", "D", "M", "D", "F", "S", "S"];
+  const MONATE = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  const MON_K = ["Jän.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."];
+  const wochentag = (iso) => WT[new Date(iso + "T12:00:00Z").getUTCDay()];
+  const montagVon = (iso) => plusTage(iso, -((new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7));
+  const datumLang = (iso) => { const d = new Date(iso + "T12:00:00Z"); return `${WT[d.getUTCDay()]}., ${d.getUTCDate()}. ${MON_K[d.getUTCMonth()]}`; };
+  const datumKurz = (iso) => { const d = new Date(iso + "T12:00:00Z"); return `${d.getUTCDate()}. ${MON_K[d.getUTCMonth()]}`; };
+  const uhrText = (sek) => { sek = Math.max(0, Math.round(sek)); const h = Math.floor(sek / 3600), m = Math.floor(sek / 60) % 60, s = sek % 60; return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(s).padStart(2, "0"); };
+  const tausend = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const nummer = (v) => { if (v === undefined || v === null || v === "") return null; const n = Number(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
+  const istStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const ua = navigator.userAgent || "";
+  const istIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)|GSA\//.test(ua);
+
+  let toastTimer;
+  function toast(text, rot) {
+    const alt = $(".toast"); if (alt) alt.remove();
+    const t = el("div", { class: "toast" + (rot ? " rot" : ""), role: "status", text });
+    document.body.append(t);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.remove(), rot ? 4200 : 2200);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Plan aus dem Link (#d=…, deflate-raw + base64url) oder aus dem Speicher
+  // ---------------------------------------------------------------------------
+  async function entpacken(text) {
+    const b64 = text.replace(/-/g, "+").replace(/_/g, "/");
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    if (!("DecompressionStream" in window)) throw new Error("alt");
+    const strom = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return JSON.parse(await new Response(strom).text());
+  }
+
+  async function planLaden() {
+    const roh = new URLSearchParams(location.hash.slice(1)).get("d");
+    if (roh) {
+      try {
+        const plan = await entpacken(roh);
+        if (plan && plan.v === 1 && plan.id) {
+          speicher.set("plan." + plan.id, plan);
+          speicher.set("letzter", plan.id);
+          return plan;
+        }
+      } catch (e) {
+        return { fehler: e.message === "alt"
+          ? "Dein Browser ist zu alt für diese Seite. Bitte aktualisiere iOS bzw. Chrome und öffne den Link erneut."
+          : "Der Link ist unvollständig. Bitte öffne ihn noch einmal direkt aus der Nachricht." };
+      }
+    }
+    const id = speicher.get("letzter", null);
+    return id ? speicher.get("plan." + id, null) : null;
+  }
+
+  // Manifest mit dem kompletten Link als Startadresse, damit das Symbol auf dem
+  // Startbildschirm genau diesen Plan öffnet (der Plan steckt im #-Teil).
+  function manifestSetzen(plan) {
+    const basis = location.href.split("#")[0];
+    const m = {
+      name: "Training · " + (plan ? plan.t : "Therapie & Training"),
+      short_name: "Training",
+      start_url: location.href,
+      scope: basis.replace(/[^/]*$/, ""),
+      display: "standalone",
+      background_color: "#F3F5F9",
+      theme_color: "#1A6AFF",
+      icons: [
+        { src: new URL("icon-192.png", basis).href, sizes: "192x192", type: "image/png" },
+        { src: new URL("icon-512.png", basis).href, sizes: "512x512", type: "image/png", purpose: "any maskable" },
+      ],
+    };
+    document.head.append(el("link", { rel: "manifest", href: "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m)) }));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Tagebuch:
+  // { tage: { "datum|woche|einheit": { d, w, s, st?, fz?, dau?, no,
+  //           u: { "i": { n, alt?, saetze: [{ kg, r, ok, rpe?, sz? }], rpe?, nrs?, km?, min?, hf? } } } },
+  //   morgen: { datum: nrs }, ci: { datum: { a: { frage: 0–10 }, no } } }
+  // st = Start (ms), fz = beendet (ms), dau = Minuten, rpe/sz pro Satz = Anstrengung/Schmerz 0–10
+  // ---------------------------------------------------------------------------
+  let plan, buch, zustand;
+  const buchKey = () => "tb." + plan.id;
+  const buchSpeichern = () => {
+    const ok = speicher.set(buchKey(), buch);
+    if (!ok) toast("Speichern nicht möglich (privater Modus?)", true);
+    else syncPlanen();
+  };
+  const tagKey = (d, w, s) => `${d}|${w}|${s}`;
+  const okSaetze = (u) => (u.saetze || []).filter((x) => x && x.ok);
+  const hatSaetze = (t) => Object.values(t.u || {}).some((u) => okSaetze(u).length || u.km || u.min);
+  // Übung eines Eintrags, bei gewählter Alternative die Alternative
+  const uebungVon = (e, i, u) => { const ue = e && e.u[i]; return ue && u && u.alt && ue.a && ue.a[u.alt - 1] ? ue.a[u.alt - 1] : ue; };
+  const einheitVon = (t) => { const w = plan.w[t.w] || plan.w[0]; return { w, e: w.e[t.s] || w.e[0] }; };
+
+  // Woche zum Datum: mit Startdatum (@start) berechnet, sonst die gewählte Woche
+  function wocheFuer(iso) { return plan.st ? Math.floor(tageZwischen(plan.st, iso) / 7) : null; }
+  function wocheIdx(iso) {
+    const n = wocheFuer(iso);
+    if (n !== null) return Math.max(0, Math.min(plan.w.length - 1, n));
+    return Math.min(zustand.woche || 0, plan.w.length - 1);
+  }
+  const planHatTage = () => plan.w.some((w) => w.e.some((e) => (e.tg || []).length));
+  // Einheiten für einen Tag: geplante (Wochentag) plus an dem Tag schon eingetragene
+  function einheitenAm(iso) {
+    const w = wocheIdx(iso);
+    const woche = plan.w[w];
+    const alle = woche.e.map((e, s) => ({ w, s, e }));
+    const wt = wochentag(iso);
+    const eingetragen = Object.values(buch.tage).filter((t) => t.d === iso && (hatSaetze(t) || t.st)).map((t) => ({ w: t.w, s: t.s, e: einheitVon(t).e }));
+    let liste = planHatTage() ? alle.filter((x) => (x.e.tg || []).includes(wt)) : alle;
+    for (const x of eingetragen) if (!liste.some((y) => y.w === x.w && y.s === x.s)) liste = [...liste, x];
+    return { w, woche, liste, alle };
+  }
+  function statusVon(d, w, s) {
+    const t = buch.tage[tagKey(d, w, s)];
+    if (!t) return "";
+    if (t.fz) return "fertig";
+    if (hatSaetze(t) || t.st) return "begonnen";
+    return "";
+  }
+  const laeuft = () => speicher.get("laeuft." + plan.id, null);
+
+  function eintrag(erzeugen) {
+    const a = zustand.akt;
+    const k = tagKey(a.d, a.w, a.s);
+    if (!buch.tage[k] && erzeugen) buch.tage[k] = { d: a.d, w: a.w, s: a.s, u: {}, no: "" };
+    return buch.tage[k];
+  }
+  const aktEinheit = () => plan.w[zustand.akt.w].e[zustand.akt.s];
+  const satzZahl = (ue, u) => ue.au ? ue.au.length : Math.max(1, ue.s || 1, (u && u.saetze ? u.saetze.length : 0));
+
+  function kennzahlen(t, e) {
+    let vol = 0, fertig = 0, gesamt = 0, schmerz = null;
+    e.u.forEach((orig, i) => {
+      const u = t && t.u[i];
+      const ue = uebungVon(e, i, u) || orig;
+      gesamt += satzZahl(ue, u);
+      if (!u) return;
+      for (const s of okSaetze(u)) {
+        fertig++;
+        const kg = nummer(s.kg), r = nummer(s.r);
+        if (!ue.z && kg && r) vol += kg * r;
+        const sz = nummer(s.sz);
+        if (sz !== null) schmerz = Math.max(schmerz ?? 0, sz);
+      }
+      const nrs = nummer(u.nrs);
+      if (nrs !== null) schmerz = Math.max(schmerz ?? 0, nrs);
+    });
+    return { vol, fertig, gesamt, schmerz };
+  }
+
+  function zusammenfassung(u, ue) {
+    const schmerzen = okSaetze(u).map((x) => nummer(x.sz)).filter((x) => x !== null);
+    const maxSchmerz = schmerzen.length ? Math.max(...schmerzen) : nummer(u.nrs);
+    if ((ue && ue.au) || u.km !== undefined || u.min !== undefined) {
+      const fertig = okSaetze(u).length;
+      const teile = [];
+      if (fertig) teile.push(ue && ue.au ? `${fertig} von ${ue.au.length} Schritten` : `${fertig} Schritte`);
+      if (u.km) teile.push(`${zahl(Number(u.km))} km`);
+      if (u.min) teile.push(`${zahl(Number(u.min))} min`);
+      if (u.hf) teile.push(`Ø ${u.hf} bpm`);
+      if (u.rpe) teile.push("RPE " + u.rpe);
+      if (maxSchmerz !== null) teile.push("Schmerz " + maxSchmerz);
+      return teile.join(" · ");
+    }
+    const s = okSaetze(u);
+    if (!s.length && !u.rpe && maxSchmerz === null) return "";
+    const zeit = ue && ue.z;
+    const einheit = zeit === "min" ? " min" : " s";
+    const kgs = [...new Set(s.map((x) => x.kg).filter((x) => x !== "" && x !== undefined && x !== null))];
+    let t = "";
+    if (s.length) {
+      const reps = s.map((x) => (x.r === "" || x.r === undefined ? "?" : x.r) + (zeit ? einheit : "")).join(", ");
+      t = kgs.length === 1 ? `${zahl(kgs[0])} kg × ${reps}` : kgs.length > 1
+        ? s.map((x) => `${zahl(x.kg || 0)} kg × ${x.r}${zeit ? einheit : ""}`).join(", ") : reps;
+      if (!zeit && !kgs.length) t += " Wdh.";
+    }
+    const rpes = s.map((x) => nummer(x.rpe)).filter((x) => x !== null);
+    const rpe = rpes.length ? rpes[rpes.length - 1] : nummer(u.rpe);
+    if (rpe !== null) t += (t ? " · " : "") + "RPE " + zahl(rpe);
+    if (maxSchmerz !== null) t += (t ? " · " : "") + "Schmerz " + maxSchmerz;
+    return t;
+  }
+
+  function letztesMal(name, vorDatum) {
+    let best = null;
+    for (const tag of Object.values(buch.tage)) {
+      if (tag.d >= vorDatum) continue;
+      for (const u of Object.values(tag.u || {})) {
+        if (u.n === name && (okSaetze(u).length || u.km || u.min) && (!best || tag.d > best.d)) best = { d: tag.d, u };
+      }
+    }
+    return best;
+  }
+  // Alle Einträge einer Übung (für „Verlauf anzeigen“)
+  function verlaufVon(name) {
+    const out = [];
+    for (const t of Object.values(buch.tage)) {
+      const { e } = einheitVon(t);
+      for (const [i, u] of Object.entries(t.u || {})) {
+        if (u.n !== name || !(okSaetze(u).length || u.km || u.min)) continue;
+        const ue = uebungVon(e, i, u) || {};
+        const s = okSaetze(u);
+        const kgs = s.map((x) => nummer(x.kg)).filter((x) => x !== null && x > 0);
+        const rs = s.map((x) => nummer(x.r)).filter((x) => x !== null);
+        const sz = s.map((x) => nummer(x.sz)).filter((x) => x !== null);
+        out.push({ d: t.d, u, ue, kg: kgs.length ? Math.max(...kgs) : null, r: rs.length ? Math.max(...rs) : null,
+                   km: nummer(u.km), schmerz: sz.length ? Math.max(...sz) : nummer(u.nrs), text: zusammenfassung(u, ue) });
+      }
+    }
+    return out.sort((a, b) => a.d.localeCompare(b.d));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Navigation
+  // ---------------------------------------------------------------------------
+  function gehe(neu) {
+    Object.assign(zustand, neu);
+    speicher.set("ansicht." + plan.id, { woche: zustand.woche, tab: zustand.tab });
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function render() {
+    app.textContent = "";
+    document.body.dataset.seite = zustand.seite || zustand.tab;
+    if (zustand.seite === "workout") workoutSeite();
+    else if (zustand.seite === "uebersicht") uebersichtSeite();
+    else if (zustand.tab === "aktivitaet") aktivitaetSeite();
+    else if (zustand.tab === "praxis") praxisSeite();
+    else trainingSeite();
+    leiste();
+    syncAnzeigen();
+    ticken();
+  }
+
+  function kopfzeile() {
+    const kuerzel = (plan.n || "").split(/\s+/).filter(Boolean).map((x) => x[0]).join("").slice(0, 2).toUpperCase();
+    return el("div", { class: "kopfzeile" },
+      el("img", { class: "logo", src: "icon-192.png", alt: "" }),
+      el("div", { class: "rechts" }, kuerzel ? el("button", { class: "avatar", "aria-label": "Praxis und Einstellungen", text: kuerzel, onclick: () => gehe({ tab: "praxis", seite: null }) }) : null));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Reiter „Training“: Kalenderstreifen und Workouts des Tages
+  // ---------------------------------------------------------------------------
+  function trainingSeite() {
+    app.append(kopfzeile());
+    const tag = zustand.tag;
+    const strMontag = zustand.streifen || montagVon(tag);
+    const mitte = plusTage(strMontag, 3);
+    const n = wocheFuer(tag);
+    const wIdx = wocheIdx(tag);
+    const wocheText = plan.w.length > 1 ? `Woche ${(plan.w[wIdx] || {}).nr || wIdx + 1} von ${plan.w.length}` : (n !== null && n >= 0 ? `Woche ${n + 1}` : "");
+    app.append(el("div", { class: "titelzeile" },
+      el("h1", { class: "gross", text: MONATE[Number(mitte.slice(5, 7)) - 1] }),
+      wocheText ? el("span", { class: "pille blau", text: wocheText }) : null));
+    app.append(streifen(strMontag));
+
+    if (!speicher.ok) app.append(hinweisKarte("info", "Einträge werden nicht gespeichert",
+      "Dein Browser erlaubt dieser Seite nicht, Daten zu speichern (z. B. im privaten Modus). Öffne den Link in einem normalen Fenster.", [], true));
+    zustimmungKarte();
+    checkinKarte();
+    morgenKarte();
+
+    // Woche wählen, wenn der Plan kein Startdatum hat
+    if (!plan.st && plan.w.length > 1) {
+      app.append(el("div", { class: "segment", style: `grid-auto-columns:minmax(0,1fr)` }, plan.w.map((w, i) =>
+        el("button", { class: i === wIdx ? "an" : "", text: w.k ? `W${w.nr}` : "Plan", "aria-label": `Woche ${w.nr}`, onclick: () => gehe({ woche: i }) }))));
+    }
+
+    if (n !== null && n < 0) {
+      app.append(el("div", { class: "karte" }, el("div", { class: "fortschritt" }, ic("kalender"),
+        el("div", {}, el("b", { text: `Dein Training startet am ${datumText(plan.st)}` }), el("span", { text: "Du kannst dir die Übungen schon ansehen." })))));
+    }
+
+    const { liste, alle } = einheitenAm(tag);
+    app.append(el("h2", { class: "abschnitt", text: tag === heute() ? "Heute" : datumLang(tag) }));
+    if (liste.length) liste.forEach((x) => app.append(workoutKarte(tag, x)));
+    else {
+      app.append(el("div", { class: "leerzeile", text: "Für diesen Tag ist nichts geplant." }));
+      if (alle.length) {
+        app.append(el("h2", { class: "abschnitt", text: "Trotzdem trainieren?", style: "font-size:16px;margin-top:14px" }));
+        alle.forEach((x) => app.append(workoutKarte(tag, x)));
+      }
+    }
+    app.append(wochenFortschritt());
+    if (!istStandalone() && speicher.get("hinweis." + plan.id, "") !== "erledigt") {
+      app.append(hinweisKarte("handy", "Als App speichern", istIOS && !inApp
+        ? "Leg den Plan auf deinen Home-Bildschirm und trag deine Werte dort ein. Einträge in Safari erscheinen dort nicht."
+        : "Leg den Plan auf deinen Startbildschirm, dann hast du ihn wie eine App immer griffbereit.",
+        [el("button", { class: "knopf klein", text: "Anleitung", onclick: popupZeigen })]));
+    }
+  }
+
+  function streifen(mo) {
+    const h = heute();
+    const tage = Array.from({ length: 7 }, (_, k) => plusTage(mo, k));
+    return el("div", { class: "streifen" },
+      el("button", { class: "pfeil", "aria-label": "Vorige Woche", onclick: () => { zustand.streifen = plusTage(mo, -7); render(); } }, ic("zurueck")),
+      tage.map((d, k) => {
+        const { liste } = einheitenAm(d);
+        const fertig = Object.values(buch.tage).some((t) => t.d === d && (t.fz || hatSaetze(t)));
+        const geplant = planHatTage() && liste.length;
+        return el("button", { class: "tagknopf" + (d === zustand.tag ? " an" : "") + (d === h ? " heute" : "") + (d > h ? " zukunft" : ""),
+                              "aria-label": datumLang(d), onclick: () => { zustand.tag = d; zustand.streifen = mo; render(); } },
+          el("span", { class: "wt", text: WT_BUCHSTABE[k] }), el("span", { class: "nr", text: String(Number(d.slice(8))) }),
+          el("span", { class: "punkt" + (fertig ? " fertig" : geplant ? " geplant" : "") }));
+      }),
+      el("button", { class: "pfeil", "aria-label": "Nächste Woche", onclick: () => { zustand.streifen = plusTage(mo, 7); render(); } }, ic("rechts")));
+  }
+
+  function workoutKarte(d, x) {
+    const st = statusVon(d, x.w, x.s);
+    const anzahl = x.e.u.length;
+    const chip = st === "fertig" ? el("span", { class: "pille gruen", style: "padding:5px", "aria-label": "Erledigt", title: "Erledigt" }, ic("haken"))
+      : st === "begonnen" ? el("span", { class: "pille blau", text: "Läuft" }) : null;
+    return el("button", { class: "wk", onclick: () => gehe({ seite: "uebersicht", akt: { d, w: x.w, s: x.s } }) },
+      el("span", { class: "zeichen" }, ic(x.e.u.some((u) => u.au) ? "trend" : "hantel")),
+      el("span", {}, el("b", { text: x.e.n }),
+        el("small", { text: `${plan.t}${plan.w.length > 1 ? " · Woche " + plan.w[x.w].nr : ""} · ${anzahl} ${anzahl === 1 ? "Übung" : "Übungen"}` })),
+      el("span", { class: "rechts" }, chip, ic("rechts")));
+  }
+
+  function wochenFortschritt() {
+    const h = heute();
+    const n = wocheFuer(h);
+    const anfang = n !== null && n >= 0 ? plusTage(plan.st, n * 7) : montagVon(h);
+    const ende = plusTage(anfang, 6);
+    const erledigt = new Set(Object.values(buch.tage).filter((t) => t.d >= anfang && t.d <= ende && hatSaetze(t)).map((t) => t.d)).size;
+    const soll = plan.pw || 0;
+    const anteil = soll ? Math.min(1, erledigt / soll) : (erledigt ? 1 : 0);
+    const r = 19, umfang = 2 * Math.PI * r;
+    const ring = el("span", { class: "ring" });
+    ring.innerHTML = `<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="${r}" fill="none" stroke="var(--feld)" stroke-width="6"/><circle cx="23" cy="23" r="${r}" fill="none" stroke="var(--p)" stroke-width="6" stroke-linecap="round" opacity="${anteil ? 1 : 0}" stroke-dasharray="${(umfang * anteil).toFixed(1)} ${umfang.toFixed(1)}" transform="rotate(-90 23 23)"/></svg>`;
+    return el("div", { class: "karte", style: "margin-top:22px" }, el("div", { class: "fortschritt" }, ring,
+      el("div", {}, el("b", { text: soll ? `${erledigt} von ${soll} Trainings diese Woche` : `${erledigt} ${erledigt === 1 ? "Training" : "Trainings"} diese Woche` }),
+        el("span", { text: soll && erledigt >= soll ? "Wochenziel erreicht. Stark!" : `${datumKurz(anfang)} – ${datumKurz(ende)}` }))));
+  }
+
+  function hinweisKarte(symbol, titel, text, knoepfe = [], warn = false) {
+    return el("div", { class: "hinweiskarte" + (warn ? " warn" : "") },
+      el("div", { class: "kopf" }, ic(symbol), el("b", { text: titel })),
+      text ? el("p", { text }) : null, ...knoepfe);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Übersicht einer Einheit (vor dem Start)
+  // ---------------------------------------------------------------------------
+  function uebersichtSeite() {
+    const a = zustand.akt;
+    const e = aktEinheit();
+    const st = statusVon(a.d, a.w, a.s);
+    const t = buch.tage[tagKey(a.d, a.w, a.s)];
+    app.append(el("div", { class: "kopfzeile" },
+      el("button", { class: "rundknopf", "aria-label": "Zurück", onclick: () => gehe({ seite: null, tag: a.d }) }, ic("zurueck"))));
+    app.append(el("h1", { class: "gross", text: e.n }));
+    app.append(el("div", { class: "unterzeile", text: plan.t + (plan.n ? " · für " + plan.n : "") }));
+    const k = kennzahlen(t, e);
+    app.append(el("div", { class: "meta" },
+      el("span", { class: "pille" }, datumLang(a.d)),
+      el("span", { class: "pille", text: `${e.u.length} ${e.u.length === 1 ? "Übung" : "Übungen"}` }),
+      plan.w.length > 1 ? el("span", { class: "pille", text: `Woche ${plan.w[a.w].nr}` }) : null,
+      st === "fertig" ? el("span", { class: "pille gruen" }, ic("haken"), t && t.dau ? `Erledigt · ${t.dau} Min.` : "Erledigt")
+        : st === "begonnen" ? el("span", { class: "pille blau", text: `${k.fertig} von ${k.gesamt} Sätzen` }) : null));
+    if ((e.h || []).length) {
+      app.append(el("div", { class: "karte" }, el("div", { class: "notizkarte" }, el("span", { class: "zeichen" }, ic("notiz")),
+        el("div", {}, el("b", { text: "Hinweis deiner Physiotherapie" }), el("p", { text: e.h.join("\n") })))));
+    }
+    let karte = null;
+    e.u.forEach((orig, i) => {
+      if (orig.bl || !karte) {
+        if (orig.bl) app.append(el("h3", { class: "block", text: orig.bl }));
+        else app.append(el("h3", { class: "block", text: "Übungen" }));
+        karte = el("div", { class: "karte", style: "padding:6px 14px" });
+        app.append(karte);
+      }
+      const u = t && t.u[i];
+      const ue = uebungVon(e, i, u) || orig;
+      karte.append(el("button", { class: "ue-zeile", onclick: () => uebungBlatt(ue) }, daumen(ue),
+        el("span", {}, el("b", { text: ue.n }), el("small", { text: [ue.dz, ue.sd ? "Jede Seite" : ""].filter(Boolean).join(" · ") })),
+        ic("info")));
+    });
+    const text = st === "fertig" ? "Einträge ansehen und ändern" : st === "begonnen" ? "Workout fortsetzen" : "Workout starten";
+    app.append(el("div", { class: "unten-fix" }, el("button", { class: "knopf", onclick: starten }, st === "fertig" ? ic("stift") : ic("play"), text)));
+  }
+
+  function daumen(ue, klick) {
+    const hat = ue.i && plan.b && plan.b[ue.i];
+    const inhalt = hat
+      ? el("img", { src: `b/${ue.i}/${plan.b[ue.i][0]}.jpg` + (plan.bv && plan.bv[ue.i] ? `?v=${plan.bv[ue.i]}` : ""), alt: "", loading: "lazy",
+                    onerror: (ev) => { ev.target.replaceWith(ic("hantel")); } })
+      : ic(ue.au ? "trend" : "hantel");
+    return klick ? el("button", { class: "daumen", "aria-label": `${ue.n}: So geht die Übung`, onclick: klick }, inhalt) : el("span", { class: "daumen" }, inhalt);
+  }
+
+  function starten() {
+    const a = zustand.akt;
+    const h = heute();
+    const weiter = (d) => {
+      zustand.akt = { ...a, d };
+      const t = eintrag(true);
+      if (!t.st && !t.fz) { t.st = Date.now(); buchSpeichern(); }
+      if (!t.fz) speicher.set("laeuft." + plan.id, { d, w: a.w, s: a.s });
+      gehe({ seite: "workout", tag: d });
+    };
+    if (a.d > h) {
+      blatt("Auf heute verschieben?", [
+        el("p", { text: `Dieses Training ist für ${datumLang(a.d)} geplant. Deine Einträge werden für heute gespeichert.`, style: "text-align:center;margin-top:0" }),
+        el("button", { class: "knopf", text: "Verschieben und starten", onclick: () => { blattZu(); weiter(h); } }),
+        el("button", { class: "knopf hell", text: "Abbrechen", onclick: blattZu }),
+      ]);
+      return;
+    }
+    const l = laeuft();
+    if (l && (l.d !== a.d || l.w !== a.w || l.s !== a.s) && buch.tage[tagKey(l.d, l.w, l.s)] && !buch.tage[tagKey(l.d, l.w, l.s)].fz) {
+      // anderes Workout läuft noch: automatisch beenden, wenn Sätze drin sind
+      const alt = buch.tage[tagKey(l.d, l.w, l.s)];
+      if (hatSaetze(alt)) { alt.fz = Date.now(); alt.dau = Math.max(1, Math.round((alt.fz - (alt.st || alt.fz)) / 60000)); }
+      else delete buch.tage[tagKey(l.d, l.w, l.s)];
+      buchSpeichern();
+    }
+    weiter(a.d);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Workout (Eintragen)
+  // ---------------------------------------------------------------------------
+  function workoutSeite() {
+    const a = zustand.akt;
+    const e = aktEinheit();
+    const t = eintrag(false);
+    const fertig = !!(t && t.fz);
+    const leiste = el("div", { class: "wk-leiste" }, el("div", { class: "innen" },
+      el("button", { "aria-label": "Minimieren", onclick: () => gehe({ seite: null, tab: "training", tag: a.d }) }, ic("runter")),
+      el("div", { class: "mitte" }, fertig ? el("span", { text: e.n, style: "font-size:16px" }) : [ic("uhr"), el("span", { class: "js-uhr", text: "00:00" })]),
+      el("button", { "aria-label": "Mehr", onclick: workoutMenue }, ic("punkte"))));
+    app.append(leiste);
+    app.append(el("div", { class: "kennzahlen", id: "kennzahlen" }));
+    kennzahlenZeigen();
+    if (a.d !== heute()) app.append(el("div", { class: "datumhinweis", text: `Einträge für ${datumLang(a.d)}` }));
+    if ((e.h || []).length) {
+      app.append(el("h3", { class: "block", text: "Hinweis" }));
+      app.append(el("div", { class: "karte" }, el("div", { class: "notizkarte" }, el("span", { class: "zeichen" }, ic("notiz")),
+        el("div", {}, el("b", { text: "Notiz deiner Physiotherapie" }), el("p", { text: e.h.join("\n") })))));
+    }
+    e.u.forEach((ue, i) => {
+      if (ue.bl) app.append(el("h3", { class: "block", text: ue.bl }));
+      else if (i === 0) app.append(el("h3", { class: "block", text: "Übungen" }));
+      app.append(uebungKarte(ue, i));
+    });
+    app.append(el("h3", { class: "block", text: "Wie ist es gegangen?" }));
+    app.append(el("div", { class: "karte" },
+      el("textarea", { placeholder: "Notiz für deine Physiotherapie (optional) – z. B. was gut ging oder was aufgefallen ist.", "aria-label": "Notiz zum Training",
+                       oninput: (ev) => { eintrag(true).no = ev.target.value; buchSpeichern(); } }, t ? t.no || "" : "")));
+    if (fertig) {
+      app.append(el("button", { class: "knopf dunkel", style: "margin-top:20px", onclick: () => gehe({ seite: null, tab: "training", tag: a.d }) }, ic("haken"), "Fertig"));
+    } else {
+      app.append(el("button", { class: "knopf dunkel", style: "margin-top:20px", onclick: beenden }, ic("flagge"), "Workout beenden"));
+    }
+    if (uebertragungAn() && zustimmung() === "ja") app.append(el("div", { class: "uebertragung", id: "uebertragung" }));
+  }
+
+  function kennzahlenZeigen() {
+    const box = $("#kennzahlen");
+    if (!box) return;
+    const t = eintrag(false);
+    const k = kennzahlen(t, aktEinheit());
+    box.textContent = "";
+    box.append(
+      el("div", {}, el("small", { text: "Dauer" }), el("b", { class: t && t.fz ? "" : "js-dauer", text: t && t.fz ? `${t.dau || 0} Min.` : "0:00" })),
+      el("div", {}, el("small", { text: "Volumen" }), el("b", {}, tausend(k.vol), el("span", { text: "kg" }))),
+      el("div", {}, el("small", { text: "Sätze" }), el("b", { text: `${k.fertig}/${k.gesamt}` })));
+    ticken();
+  }
+
+  function workoutMenue() {
+    const t = eintrag(false);
+    const fertig = t && t.fz;
+    blatt("", [el("div", { class: "menue" },
+      fertig ? null : el("button", { onclick: () => { blattZu(); beenden(); } }, ic("flagge"), "Workout beenden"),
+      el("button", { onclick: () => { blattZu(); gehe({ seite: "uebersicht" }); } }, ic("info"), "Übersicht und Anleitungen"),
+      el("button", { class: "rot", onclick: () => {
+        blattZu();
+        const text = fertig ? "Alle Einträge dieses Trainings löschen?" : "Workout verwerfen? Deine Einträge von diesem Training werden gelöscht.";
+        if (!confirm(text)) return;
+        delete buch.tage[tagKey(zustand.akt.d, zustand.akt.w, zustand.akt.s)];
+        speicher.weg("laeuft." + plan.id);
+        pauseStopp();
+        buchSpeichern();
+        gehe({ seite: null, tab: "training" });
+      } }, ic("loeschen"), fertig ? "Einträge löschen" : "Workout verwerfen"))]);
+  }
+
+  function beenden() {
+    const t = eintrag(true);
+    if (!hatSaetze(t) && !confirm("Du hast noch keinen Satz abgehakt. Trotzdem beenden?")) return;
+    t.fz = Date.now();
+    t.dau = Math.max(1, Math.round((t.fz - (t.st || t.fz)) / 60000));
+    speicher.weg("laeuft." + plan.id);
+    pauseStopp();
+    buchSpeichern();
+    syncPlanen(true);
+    const k = kennzahlen(t, aktEinheit());
+    const auto = uebertragungAn() && zustimmung() === "ja";
+    blatt("", [
+      el("div", { style: "text-align:center;padding:6px 0 2px" },
+        el("div", { style: "width:64px;height:64px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,var(--cyan),var(--p-tief));display:grid;place-items:center;color:#fff" }, ic("haken")),
+        el("h2", { text: "Training geschafft!", style: "margin:0;font-size:24px;font-weight:800" }),
+        el("p", { text: aktEinheit().n + " · " + datumLang(t.d), style: "margin:4px 0 0" })),
+      el("div", { class: "kacheln" },
+        el("div", {}, el("b", { text: String(t.dau) }), el("small", { text: "Min." })),
+        el("div", {}, el("b", { text: `${k.fertig}` }), el("small", { text: "Sätze" })),
+        el("div", {}, el("b", { text: k.schmerz === null ? "–" : String(k.schmerz) }), el("small", { text: "Schmerz max." }))),
+      auto ? el("div", { class: "uebertragung", id: "uebertragung" }) : null,
+      el("button", { class: "knopf", text: "Fertig", onclick: () => { blattZu(); gehe({ seite: null, tab: "training", tag: t.d }); } }),
+      auto ? el("button", { class: "knopf hell", text: "Zusätzlich per WhatsApp senden", onclick: senden })
+        : el("button", { class: "knopf hell", onclick: senden }, ic("senden"), "An die Praxis senden"),
+    ], () => gehe({ seite: null, tab: "training", tag: t.d }));
+    syncAnzeigen();
+  }
+
+  function schmerzKlasse(v) {
+    const n = nummer(v);
+    if (n === null) return "";
+    return n <= 2 ? "sz-g" : n <= 5 ? "sz-a" : "sz-r";
+  }
+
+  function uebungKarte(orig, i) {
+    const t = eintrag(false);
+    const u = t && t.u[i] ? t.u[i] : null;
+    const altNr = u && u.alt && orig.a && orig.a[u.alt - 1] ? u.alt : 0;
+    const ue = altNr ? orig.a[altNr - 1] : orig;
+    const karte = el("div", { class: "ue" });
+    const zeile2 = [ue.pz ? `Pause ${ue.pz >= 120 && ue.pz % 60 === 0 ? ue.pz / 60 + " min" : ue.pz + " s"}` : "", ue.tp ? `Tempo ${ue.tp}` : "", ue.sd ? "Jede Seite" : ""].filter(Boolean).join("   ");
+    karte.append(el("div", { class: "ue-kopf" },
+      daumen(ue, () => uebungBlatt(ue)),
+      el("div", {},
+        orig.g ? el("div", { class: "gruppe", text: orig.g }) : null,
+        altNr ? el("div", { class: "altinfo", text: `Alternative statt „${orig.n}“` }) : null,
+        el("div", { class: "name", text: ue.n }),
+        zeile2 ? el("div", { class: "zeile2", text: zeile2 }) : null),
+      el("button", { class: "mehr", "aria-label": "Mehr zur Übung", onclick: () => uebungMenue(orig, i, ue, altNr) }, ic("punkte"))));
+    const details = (ue.d || "").split(" · ").filter((x) => x && !/Pause$/.test(x) && !/^Tempo /.test(x)).join(" · ");
+    const trainer = [ue.no, details].filter(Boolean).join("\n");
+    if (trainer) karte.append(el("div", { class: "trainer" }, el("small", { text: "Trainer-Notizen" }), el("div", { text: trainer })));
+    karte.append(el("div", { class: "vorgabe" }, el("span", { class: "pille blau", text: ue.dz }),
+      ue.nz !== undefined ? el("span", { class: "pille" }, ic("schmerz"), `Schmerz bis ${ue.nz}`) : null));
+    if (ue.au) {
+      ausdauerTeil(karte, ue, u, i);
+      return karte;
+    }
+    karte.append(satzTabelle(ue, u, i, karte));
+    const schmerzBox = el("div", { class: "schmerzwarnung", hidden: true });
+    karte.append(schmerzBox);
+    const aktionen = el("div", { class: "ue-aktionen" },
+      el("button", { class: "textknopf", onclick: () => {
+        const x = merkeUebung(i, ue);
+        const n = satzZahl(ue, x);
+        while (x.saetze.length < n) x.saetze.push({ ok: false });
+        x.saetze.push({ ok: false });
+        buchSpeichern();
+        karte.replaceWith(uebungKarte(orig, i));
+        kennzahlenZeigen();
+      } }, ic("plus"), "Satz hinzufügen"),
+      el("span", { class: "trenner" }),
+      el("button", { class: "textknopf", onclick: () => uebungBlatt(ue, "verlauf") }, ic("trend"), "Verlauf anzeigen"));
+    karte.append(aktionen);
+    if ((orig.a || []).length && !altNr) {
+      karte.append(el("button", { class: "tauschhinweis", onclick: () => tauschBlatt(orig, i, altNr) }, ic("tausch"),
+        `Zu schwer oder Schmerzen? Stattdessen: ${orig.a[0].n}${orig.a.length > 1 ? " oder andere" : ""}`));
+    }
+    schmerzPruefen(karte, ue);
+    return karte;
+  }
+
+  function merkeUebung(i, ue) {
+    const t = eintrag(true);
+    const x = t.u[i] || (t.u[i] = { n: ue.n, saetze: [] });
+    x.n = ue.n;
+    x.saetze = x.saetze || [];
+    return x;
+  }
+
+  function schmerzPruefen(karte, ue) {
+    const box = $(".schmerzwarnung", karte);
+    if (!box) return;
+    const werte = $$("input.js-sz", karte).map((x) => nummer(x.value)).filter((x) => x !== null);
+    const max = werte.length ? Math.max(...werte) : null;
+    if (max !== null && ue.nz !== undefined && max > ue.nz) {
+      box.hidden = false;
+      box.textContent = `Schmerz ${max} liegt über deiner Grenze (${ue.nz}). Beende die Übung hier oder nimm die leichtere Variante.`;
+    } else box.hidden = true;
+  }
+
+  function satzTabelle(ue, u, i, karte) {
+    const anzahl = satzZahl(ue, u);
+    const mitKg = !ue.z;
+    const vorher = letztesMal(ue.n, zustand.akt.d);
+    const rLabel = ue.z === "min" ? "Min." : ue.z ? "Sek." : "Wdh.";
+    const spalten = mitKg ? 4 : 3;
+    const tab = el("div", { class: "satztab" });
+    const alleHaken = el("button", { class: "hk", "aria-label": "Alle Sätze abhaken" }, ic("haken"));
+    const rpeKopf = el("button", { "aria-label": "Was ist RPE?", onclick: rpeErklaeren }, "RPE", ic("info"));
+    tab.append(el("div", { class: "satzzeile kopf", style: `--n:${spalten}` },
+      el("span", { text: "#" }), el("span", { text: "Vorher" }), el("span", { text: rLabel }),
+      mitKg ? el("span", { text: "kg" }) : null, el("span", {}, rpeKopf), el("span", { text: "Schmerz" }), alleHaken));
+    const vorschlagKg = (j) => {
+      if (ue.kg !== null && ue.kg !== undefined) return ue.kg;
+      const v = vorher && vorher.u.saetze && (okSaetze(vorher.u)[j] || okSaetze(vorher.u)[0]);
+      return v && v.kg !== undefined && v.kg !== "" ? v.kg : "";
+    };
+    const vorschlagR = (j) => Array.isArray(ue.r) ? (ue.r[j] ?? ue.r[ue.r.length - 1] ?? "") : (ue.r ?? "");
+    const zeilen = [];
+    for (let j = 0; j < anzahl; j++) {
+      const s = u && u.saetze && u.saetze[j];
+      const v = vorher ? okSaetze(vorher.u)[j] : null;
+      const zeile = el("div", { class: "satzzeile" + (s && s.ok ? " ok" : ""), style: `--n:${spalten}` });
+      const feld = (wert, platzhalter, label, modus, klasse) => el("input", { type: "text", inputmode: modus, autocomplete: "off", enterkeyhint: "next",
+        value: wert ?? "", placeholder: platzhalter === "" || platzhalter === undefined || platzhalter === null ? "–" : zahl(platzhalter), "aria-label": label, class: klasse || "" });
+      const r = feld(s && s.r, vorschlagR(j) !== "" ? vorschlagR(j) : (ue.rp || ""), `Satz ${j + 1} ${rLabel}`, "numeric");
+      const kg = mitKg ? feld(s && s.kg !== undefined ? zahl(s.kg) : "", vorschlagKg(j), `Satz ${j + 1} Gewicht in kg`, "decimal") : null;
+      const rpe = feld(s && s.rpe !== undefined ? zahl(s.rpe) : "", ue.ri || "", `Satz ${j + 1} Anstrengung RPE 1 bis 10`, "decimal");
+      const sz = feld(s && s.sz !== undefined ? s.sz : "", "", `Satz ${j + 1} Schmerz 0 bis 10`, "numeric", "js-sz " + schmerzKlasse(s && s.sz));
+      const haken = el("button", { class: "hk" + (s && s.ok ? " ok" : ""), "aria-label": `Satz ${j + 1} erledigt` }, ic("haken"));
+      const lesen = (inp, max) => {
+        let w = inp.value.replace(",", ".").replace(/[^\d.]/g, "");
+        if (max !== undefined && w !== "" && Number(w) > max) { w = String(max); inp.value = w; }
+        return w;
+      };
+      const sichern = (ok, fuellen) => {
+        const x = merkeUebung(i, ue);
+        while (x.saetze.length < j) x.saetze.push({ ok: false });
+        if (fuellen && ok) {
+          if (r.value === "" && r.placeholder !== "–" && /^\d+([,.]\d+)?$/.test(r.placeholder)) r.value = r.placeholder;
+          if (kg && kg.value === "" && kg.placeholder !== "–") kg.value = kg.placeholder;
+        }
+        const neu = { r: lesen(r), ok };
+        if (kg) neu.kg = lesen(kg);
+        const rv = lesen(rpe, 10); if (rv !== "") neu.rpe = rv;
+        const sv = lesen(sz, 10); if (sv !== "") neu.sz = sv;
+        x.saetze[j] = neu;
+        zeile.classList.toggle("ok", ok);
+        haken.classList.toggle("ok", ok);
+        sz.className = "js-sz " + schmerzKlasse(sv);
+        buchSpeichern();
+        kennzahlenZeigen();
+        schmerzPruefen(karte, ue);
+      };
+      // Wdh. oder kg eintragen hakt den Satz ab; Schmerz und RPE ändern nur den Wert
+      r.addEventListener("input", () => sichern(true));
+      if (kg) kg.addEventListener("input", () => sichern(true));
+      rpe.addEventListener("input", () => sichern(haken.classList.contains("ok")));
+      sz.addEventListener("input", () => sichern(haken.classList.contains("ok")));
+      haken.addEventListener("click", () => {
+        const neu = !haken.classList.contains("ok");
+        sichern(neu, true);
+        if (neu && ue.pz) pauseStart(ue.pz);
+      });
+      const vorherText = v ? [v.kg !== undefined && v.kg !== "" && v.kg !== null ? `${zahl(v.kg)} kg` : "", v.r !== undefined && v.r !== "" ? `× ${v.r}${ue.z ? (ue.z === "min" ? " min" : " s") : ""}` : ""].filter(Boolean) : [];
+      zeile.append(el("span", { class: "nr", text: String(j + 1) }),
+        el("span", { class: "vorher" }, vorherText.length ? vorherText.map((x, k) => [k ? el("br") : null, x]) : "–"),
+        ...[r, kg, rpe, sz, haken].filter(Boolean));
+      zeilen.push({ zeile, haken });
+      tab.append(zeile);
+    }
+    alleHaken.addEventListener("click", () => {
+      const alle = zeilen.every((z) => z.haken.classList.contains("ok"));
+      zeilen.forEach((z) => { if (z.haken.classList.contains("ok") === alle) z.haken.click(); });
+      pauseStopp();
+    });
+    return tab;
+  }
+
+  function uebungMenue(orig, i, ue, altNr) {
+    blatt(ue.n, [el("div", { class: "menue" },
+      el("button", { onclick: () => { blattZu(); uebungBlatt(ue); } }, ic("bild"), "So geht die Übung"),
+      el("button", { onclick: () => { blattZu(); uebungBlatt(ue, "verlauf"); } }, ic("trend"), "Verlauf anzeigen"),
+      (orig.a || []).length || altNr ? el("button", { onclick: () => { blattZu(); tauschBlatt(orig, i, altNr); } }, ic("tausch"), "Übung tauschen") : null)]);
+  }
+
+  function tauschBlatt(orig, i, altNr) {
+    const wechseln = (k) => {
+      const t = eintrag(true);
+      const alt = t.u[i];
+      if (alt && okSaetze(alt).length && !confirm("Deine Einträge bei dieser Übung werden dabei gelöscht. Trotzdem tauschen?")) return;
+      const ziel = k ? orig.a[k - 1] : orig;
+      t.u[i] = k ? { n: ziel.n, alt: k, saetze: [] } : { n: ziel.n, saetze: [] };
+      buchSpeichern(); blattZu(); render();
+    };
+    const optionen = [[0, orig], ...(orig.a || []).map((a, k) => [k + 1, a])];
+    blatt("Übung tauschen", [
+      el("p", { text: "Wenn die Übung heute zu schwer ist oder Schmerzen macht, nimm eine dieser Varianten.", style: "margin-top:0;text-align:center" }),
+      el("div", { class: "karte flach", style: "padding:4px 14px" }, optionen.map(([k, a]) =>
+        el("button", { class: "ue-zeile", onclick: () => (k === altNr ? blattZu() : wechseln(k)) }, daumen(a),
+          el("span", {}, el("b", { text: a.n }), el("small", { text: (k === 0 ? "Original · " : "Alternative · ") + a.dz })),
+          k === altNr ? ic("haken") : ic("rechts")))),
+    ]);
+  }
+
+  function rpeErklaeren() {
+    const inhalt = [el("div", { class: "erkl" },
+      el("h3", { text: "RPE – wie anstrengend war der Satz?" }),
+      el("p", { text: "10 = es ging keine Wiederholung mehr. 9 = noch 1 Wiederholung möglich. 8 = noch 2. 7 = noch 3. 5–6 = locker, noch 4 und mehr möglich." }),
+      el("h3", { text: "Schmerz" }),
+      el("p", { text: "0 = kein Schmerz, 10 = stärkster vorstellbarer Schmerz. Trag den höchsten Wert während des Satzes ein, wenn es weh getan hat." }),
+      ...(plan.x || []).flatMap(([h, p]) => [h ? el("h3", { text: h }) : null, el("p", { text: p })]))];
+    blatt("So trägst du ein", inhalt);
+  }
+
+  // Ausdauer (Laufen, Rad, Rudern, Schwimmen …): jeder Schritt wird abgehakt, dazu Distanz, Zeit, Ø-Puls
+  const AU_FARBE = { aufwaermen: "#f59e0b", belastung: "#2563eb", erholung: "#14b8a6", pause: "#9ca3af", abwaermen: "#7c3aed" };
+  const AU_HOCH = { aufwaermen: 12, belastung: 34, erholung: 9, pause: 6, abwaermen: 12 };
+  function ausdauerTeil(karte, ue, u, i) {
+    karte.append(el("div", { class: "au-balken", "aria-hidden": "true" },
+      ue.au.map((st) => el("i", { style: `height:${AU_HOCH[st.t] || 12}px;background:${AU_FARBE[st.t] || "#999"}` }))));
+    ue.au.forEach((st, j) => {
+      const ok = !!(u && u.saetze && u.saetze[j] && u.saetze[j].ok);
+      const zeile = el("div", { class: "au-schritt" + (ok ? " ok" : "") });
+      const haken = el("button", { class: "hk" + (ok ? " ok" : ""), "aria-label": `${st.n} ${st.w || ""} erledigt`,
+        onclick: () => {
+          const x = merkeUebung(i, ue);
+          const neu = !haken.classList.contains("ok");
+          while (x.saetze.length < j) x.saetze.push({ ok: false });
+          x.saetze[j] = { ok: neu };
+          haken.classList.toggle("ok", neu); zeile.classList.toggle("ok", neu);
+          buchSpeichern(); kennzahlenZeigen();
+        } }, ic("haken"));
+      zeile.append(el("span", { class: "strich", style: `background:${AU_FARBE[st.t] || "#999"}` }),
+        el("div", {}, el("div", { class: "was" }, st.n, st.w ? el("small", { text: `Runde ${st.w}` }) : null),
+          st.z || st.no ? el("div", { class: "ziel", text: [st.z, st.no].filter(Boolean).join(" · ") }) : null),
+        el("span", { class: "lang", text: st.l }), haken);
+      karte.append(zeile);
+    });
+    const feld = (key, label, schritt, max) => {
+      const inp = el("input", { type: "text", inputmode: schritt === "1" ? "numeric" : "decimal", value: u && u[key] !== undefined ? zahl(u[key]) : "", placeholder: "–", "aria-label": label,
+        oninput: (ev) => {
+          const x = merkeUebung(i, ue);
+          let v = ev.target.value.replace(",", ".").replace(/[^\d.]/g, "");
+          if (max !== undefined && v !== "" && Number(v) > max) { v = String(max); ev.target.value = v; }
+          if (v === "") delete x[key]; else x[key] = v;
+          buchSpeichern();
+        } });
+      return el("label", {}, label, inp);
+    };
+    karte.append(el("div", { class: "werte", style: "--n:3" }, feld("km", "km", "0.01"), feld("min", "Minuten", "1"), feld("hf", "Ø Puls", "1")));
+    karte.append(el("div", { class: "werte", style: "--n:2" }, feld("rpe", "Anstrengung 1–10", "1", 10), feld("nrs", "Schmerz 0–10", "1", 10)));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Blätter: Übung (Anleitung, Verlauf), Menüs
+  // ---------------------------------------------------------------------------
+  function blatt(titel, inhalt, beimSchliessen) {
+    blattZu();
+    const zu = () => { blattZu(); if (beimSchliessen) beimSchliessen(); };
+    const schleier = el("div", { class: "schleier", role: "dialog", "aria-modal": "true", onclick: (ev) => { if (ev.target === schleier) zu(); } },
+      el("div", { class: "blatt" }, el("div", { class: "griff" }),
+        el("div", { class: "blattkopf" }, el("span"), el("h2", { text: titel || "" }),
+          el("button", { class: "rundknopf", "aria-label": "Schließen", onclick: zu }, ic("x"))),
+        ...inhalt));
+    document.body.append(schleier);
+    document.body.style.overflow = "hidden";
+    return schleier;
+  }
+  function blattZu() { $$(".schleier").forEach((s) => s.remove()); document.body.style.overflow = ""; }
+
+  function uebungBlatt(ue, start) {
+    const inhalt = el("div");
+    const zeige = (art) => {
+      inhalt.textContent = "";
+      seg.querySelectorAll("button").forEach((b) => b.classList.toggle("an", b.dataset.art === art));
+      if (art === "anleitung") {
+        if (ue.i && plan.b && plan.b[ue.i]) {
+          inhalt.append(el("div", { class: "bilder" }, plan.b[ue.i].map((a) => el("figure", {},
+            el("img", { src: `b/${ue.i}/${a}.jpg` + (plan.bv && plan.bv[ue.i] ? `?v=${plan.bv[ue.i]}` : ""), alt: `${ue.n}, ${a === "a" ? "Anfangsposition" : "Endposition"}`,
+                        onerror: (ev) => { ev.target.closest("figure").remove(); } }),
+            el("figcaption", { text: a === "a" ? "Anfangsposition" : "Endposition" })))));
+        }
+        inhalt.append(el("div", { class: "erkl" },
+          el("h3", { text: "Vorgabe" }), el("p", { text: [ue.dz, ue.sd ? "Jede Seite" : ""].filter(Boolean).join(" · ") }),
+          ue.d ? [el("h3", { text: "Ausführung" }), el("p", { text: ue.d })] : null,
+          ue.no ? [el("h3", { text: "Notiz deiner Physiotherapie" }), el("p", { text: ue.no })] : null));
+      } else inhalt.append(verlaufInhalt(ue));
+    };
+    const seg = el("div", { class: "segment" },
+      el("button", { "data-art": "anleitung", text: "Anleitung", onclick: () => zeige("anleitung") }),
+      el("button", { "data-art": "verlauf", text: "Verlauf", onclick: () => zeige("verlauf") }));
+    blatt(ue.n, [seg, inhalt]);
+    zeige(start || "anleitung");
+  }
+
+  function verlaufInhalt(ue) {
+    const v = verlaufVon(ue.n);
+    if (!v.length) return el("p", { text: "Noch keine Einträge. Sobald du Sätze abhakst, siehst du hier deinen Verlauf.", style: "text-align:center" });
+    const art = v.some((x) => x.kg) ? "kg" : v.some((x) => x.km) ? "km" : "r";
+    const wert = (x) => art === "kg" ? x.kg : art === "km" ? x.km : x.r;
+    const punkte = v.filter((x) => wert(x) !== null);
+    const einheit = art === "kg" ? "kg" : art === "km" ? "km" : ue.z === "min" ? "min" : ue.z ? "s" : "Wdh.";
+    const box = el("div");
+    if (punkte.length) {
+      const best = Math.max(...punkte.map(wert));
+      box.append(el("div", { class: "diagramm" }, el("small", { text: "Bestwert" }),
+        el("div", { class: "wert" }, zahl(best), el("span", { text: einheit })),
+        el("div", { class: "unter", text: `${datumKurz(punkte[0].d)} – ${datumKurz(punkte[punkte.length - 1].d)}` }),
+        linie(punkte.map((x) => ({ d: x.d, w: wert(x) })))));
+    }
+    const schmerz = v.filter((x) => x.schmerz !== null);
+    if (schmerz.length) {
+      box.append(el("div", { class: "diagramm", style: "margin-top:10px" }, el("small", { text: "Schmerz (höchster Wert)" }),
+        linie(schmerz.map((x) => ({ d: x.d, w: x.schmerz })), 0, 10, "var(--rot)")));
+    }
+    box.append(el("h3", { text: "Einträge", style: "font-size:15px;margin:16px 2px 6px" }));
+    box.append(el("div", { class: "liste", style: "box-shadow:none;background:var(--feld)" }, v.slice().reverse().slice(0, 20).map((x) =>
+      el("div", { class: "eintrag", style: "grid-template-columns:1fr" }, el("span", {}, el("b", { text: datumLang(x.d) }), el("small", { text: x.text }))))));
+    return box;
+  }
+
+  // Liniendiagramm (SVG), y von min bis max
+  function linie(punkte, min, max, farbe) {
+    const B = 320, H = 110, R = 6;
+    const ws = punkte.map((p) => p.w);
+    let lo = min ?? Math.min(...ws), hi = max ?? Math.max(...ws);
+    if (hi === lo) { hi += 1; lo = Math.max(0, lo - 1); }
+    const x = (k) => punkte.length === 1 ? B / 2 : R + (k * (B - 2 * R)) / (punkte.length - 1);
+    const y = (w) => H - 16 - ((w - lo) / (hi - lo)) * (H - 30);
+    const f = farbe || "var(--p)";
+    const pfad = punkte.map((p, k) => `${k ? "L" : "M"}${x(k).toFixed(1)},${y(p.w).toFixed(1)}`).join(" ");
+    const n = el("div");
+    n.innerHTML = `<svg viewBox="0 0 ${B} ${H}" role="img" aria-label="Verlauf">
+      <line x1="0" x2="${B}" y1="${y(hi)}" y2="${y(hi)}" stroke="var(--feld2)" stroke-dasharray="3 4"/>
+      <line x1="0" x2="${B}" y1="${y(lo)}" y2="${y(lo)}" stroke="var(--feld2)" stroke-dasharray="3 4"/>
+      <text x="${B}" y="${y(hi) - 4}" text-anchor="end" font-size="10" fill="var(--t3)">${zahl(Math.round(hi * 10) / 10)}</text>
+      <text x="${B}" y="${y(lo) - 4}" text-anchor="end" font-size="10" fill="var(--t3)">${zahl(Math.round(lo * 10) / 10)}</text>
+      ${punkte.length > 1 ? `<path d="${pfad}" fill="none" stroke="${f}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ""}
+      ${punkte.map((p, k) => `<circle cx="${x(k).toFixed(1)}" cy="${y(p.w).toFixed(1)}" r="4" fill="${f}" stroke="var(--feld)" stroke-width="2"/>`).join("")}
+      <text x="2" y="${H - 1}" font-size="10" fill="var(--t3)">${datumKurz(punkte[0].d)}</text>
+      ${punkte.length > 1 ? `<text x="${B - 2}" y="${H - 1}" text-anchor="end" font-size="10" fill="var(--t3)">${datumKurz(punkte[punkte.length - 1].d)}</text>` : ""}
+    </svg>`;
+    return n.firstElementChild;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Pausen-Timer
+  // ---------------------------------------------------------------------------
+  let pause = null;
+  function pauseStart(sek) { pause = { ende: Date.now() + sek * 1000, gesamt: sek }; pauseZeigen(); }
+  function pauseStopp() { pause = null; $("#pause").textContent = ""; }
+  function pauseZeigen() {
+    const box = $("#pause");
+    if (!pause || zustand.seite !== "workout") { box.textContent = ""; return; }
+    const rest = (pause.ende - Date.now()) / 1000;
+    if (rest <= 0) {
+      pauseStopp();
+      if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+      toast("Pause vorbei – nächster Satz!");
+      return;
+    }
+    let b = $(".pause", box);
+    if (!b) {
+      b = el("div", { class: "pause", role: "timer" },
+        el("span", { class: "js-ring" }),
+        el("div", {}, el("small", { text: "Pause" }), el("b", { class: "js-rest" })),
+        el("button", { class: "klein", text: "−15", "aria-label": "15 Sekunden weniger", onclick: () => { pause.ende -= 15000; pauseZeigen(); } }),
+        el("button", { class: "klein", text: "+15", "aria-label": "15 Sekunden mehr", onclick: () => { pause.ende += 15000; pause.gesamt += 15; pauseZeigen(); } }),
+        el("button", { class: "weiter", "aria-label": "Pause überspringen", onclick: pauseStopp }, ic("weiter")));
+      box.append(b);
+    }
+    $(".js-rest", b).textContent = uhrText(Math.ceil(rest)).replace(/^0(\d:)/, "$1");
+    const anteil = Math.max(0, Math.min(1, rest / pause.gesamt)), r = 15, u = 2 * Math.PI * r;
+    $(".js-ring", b).innerHTML = `<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--feld2)" stroke-width="4"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--rot)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(u * anteil).toFixed(1)} ${u.toFixed(1)}" transform="rotate(-90 20 20)"/></svg>`;
+  }
+
+  // Uhr: läuft jede Sekunde (Dauer des laufenden Workouts, Pause)
+  function ticken() {
+    const l = laeuft();
+    const t = l && buch.tage[tagKey(l.d, l.w, l.s)];
+    const sek = t && t.st && !t.fz ? (Date.now() - t.st) / 1000 : 0;
+    $$(".js-uhr").forEach((n) => { n.textContent = uhrText(sek); });
+    $$(".js-dauer").forEach((n) => { n.textContent = uhrText(sek).replace(/^0(\d:)/, "$1"); });
+    if (pause) pauseZeigen();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Untere Leiste: Reiter und laufendes Workout
+  // ---------------------------------------------------------------------------
+  function leiste() {
+    const box = $("#leiste");
+    box.textContent = "";
+    if (zustand.seite === "workout") { pauseZeigen(); return; }
+    $("#pause").textContent = "";
+    if (zustand.seite === "uebersicht") return;
+    const l = laeuft();
+    const t = l && buch.tage[tagKey(l.d, l.w, l.s)];
+    const wrap = el("div", { class: "leiste" });
+    if (t && !t.fz && plan.w[l.w] && plan.w[l.w].e[l.s]) {
+      const e = plan.w[l.w].e[l.s];
+      const k = kennzahlen(t, e);
+      wrap.append(el("button", { class: "minileiste", onclick: () => gehe({ seite: "workout", akt: l }) },
+        el("span", { class: "zeichen" }, ic("play")),
+        el("span", {}, el("b", { text: e.n }), el("small", {}, el("span", { class: "js-uhr", text: "00:00" }), ` · ${k.fertig}/${k.gesamt} Sätze`)),
+        el("span", { class: "pille blau", text: "Weiter" })));
+    }
+    const tab = (id, name, symbol) => el("button", { class: zustand.tab === id ? "an" : "", "aria-label": name, onclick: () => gehe({ tab: id, seite: null }) },
+      ic(symbol), el("span", { class: "t", text: name }));
+    wrap.append(el("nav", { class: "tabs" }, tab("training", "Training", "training"), tab("aktivitaet", "Aktivität", "aktivitaet"), tab("praxis", "Praxis", "praxis")));
+    box.append(wrap);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Reiter „Aktivität“
+  // ---------------------------------------------------------------------------
+  function aktivitaetSeite() {
+    app.append(kopfzeile());
+    app.append(el("h1", { class: "gross", text: "Aktivität" }));
+    const tage = Object.entries(buch.tage).filter(([, t]) => hatSaetze(t) || t.no).sort((a, b) => b[1].d.localeCompare(a[1].d));
+    const trainingsTage = [...new Set(tage.filter(([, t]) => hatSaetze(t)).map(([, t]) => t.d))];
+    const h = heute();
+    const vier = trainingsTage.filter((d) => d > plusTage(h, -28)).length;
+    let saetzeGesamt = 0;
+    for (const [, t] of tage) for (const u of Object.values(t.u || {})) saetzeGesamt += okSaetze(u).length;
+    app.append(el("div", { class: "kacheln" },
+      el("div", {}, el("b", { text: String(trainingsTage.length) }), el("small", { text: "Trainings" })),
+      el("div", {}, el("b", { text: String(vier) }), el("small", { text: "letzte 4 Wochen" })),
+      el("div", {}, el("b", { text: tausend(saetzeGesamt) }), el("small", { text: "Sätze" }))));
+
+    // Trainings pro Woche (8 Wochen)
+    const mo = montagVon(h);
+    const wochen = Array.from({ length: 8 }, (_, k) => plusTage(mo, -7 * (7 - k)));
+    const proWoche = wochen.map((a) => trainingsTage.filter((d) => d >= a && d <= plusTage(a, 6)).length);
+    const hoch = Math.max(plan.pw || 0, ...proWoche, 1);
+    const balken = el("div");
+    balken.innerHTML = `<svg viewBox="0 0 320 120" role="img" aria-label="Trainings pro Woche">
+      ${plan.pw ? `<line x1="0" x2="320" y1="${100 - (plan.pw / hoch) * 84}" y2="${100 - (plan.pw / hoch) * 84}" stroke="var(--p)" stroke-dasharray="4 4" opacity=".5"/>` : ""}
+      ${proWoche.map((n, k) => `<rect x="${k * 40 + 10}" y="${100 - (n / hoch) * 84}" width="20" height="${Math.max(2, (n / hoch) * 84)}" rx="5" fill="${k === 7 ? "var(--p)" : "var(--feld2)"}"/>
+      <text x="${k * 40 + 20}" y="116" text-anchor="middle" font-size="10" fill="var(--t3)">${datumKurz(wochen[k]).replace(/\.$/, "")}</text>
+      ${n ? `<text x="${k * 40 + 20}" y="${96 - (n / hoch) * 84}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--t2)">${n}</text>` : ""}`).join("")}
+    </svg>`;
+    app.append(el("h2", { class: "abschnitt", text: "Trainings pro Woche" }));
+    app.append(el("div", { class: "diagramm", style: "background:var(--karte);box-shadow:var(--schatten)" },
+      el("small", { text: plan.pw ? `Ziel: ${plan.pw} pro Woche` : "Letzte 8 Wochen" }), balken.firstElementChild));
+
+    // Schmerz im Verlauf
+    const schmerzPunkte = [];
+    for (const d of trainingsTage.slice().reverse()) {
+      const werte = [];
+      for (const [, t] of tage) if (t.d === d) for (const u of Object.values(t.u || {})) {
+        okSaetze(u).forEach((s) => { const n = nummer(s.sz); if (n !== null) werte.push(n); });
+        const n = nummer(u.nrs); if (n !== null) werte.push(n);
+      }
+      if (werte.length) schmerzPunkte.push({ d, w: Math.max(...werte) });
+    }
+    if (schmerzPunkte.length) {
+      app.append(el("h2", { class: "abschnitt", text: "Schmerz beim Training" }));
+      app.append(el("div", { class: "diagramm", style: "background:var(--karte);box-shadow:var(--schatten)" },
+        el("small", { text: "Höchster Wert pro Training (0–10)" }), linie(schmerzPunkte.slice(-12), 0, 10, "var(--rot)")));
+    }
+
+    // Übungen mit Bestwert
+    const namen = new Map();
+    for (const [, t] of tage) {
+      const { e } = einheitVon(t);
+      for (const [i, u] of Object.entries(t.u || {})) if (okSaetze(u).length || u.km || u.min) namen.set(u.n, uebungVon(e, i, u) || { n: u.n });
+    }
+    if (namen.size) {
+      app.append(el("h2", { class: "abschnitt", text: "Übungen" }));
+      app.append(el("div", { class: "liste" }, [...namen.entries()].map(([name, ue]) => {
+        const v = verlaufVon(name);
+        const kg = Math.max(0, ...v.map((x) => x.kg || 0)), r = Math.max(0, ...v.map((x) => x.r || 0)), km = Math.max(0, ...v.map((x) => x.km || 0));
+        const best = kg ? [`${zahl(kg)} kg`, "Höchstes Gewicht"] : km ? [`${zahl(km)} km`, "Weiteste Distanz"] : r ? [`${r} ${ue.z ? (ue.z === "min" ? "min" : "s") : "Wdh."}`, ue.z ? "Längste Zeit" : "Meiste Wiederholungen"] : ["", ""];
+        return el("button", { class: "eintrag", onclick: () => uebungBlatt(ue, "verlauf") },
+          el("span", {}, el("b", { text: name }), el("small", { text: best[1] })),
+          el("span", { class: "wert" }, best[0], el("small", { text: `zuletzt ${datumKurz(v[v.length - 1].d)}` })), ic("rechts"));
+      })));
+    }
+
+    app.append(el("h2", { class: "abschnitt", text: "Workouts" }));
+    if (!tage.length) app.append(el("div", { class: "leerzeile", text: "Noch keine Einträge. Starte ein Workout im Reiter „Training“." }));
+    else app.append(el("div", { class: "liste" }, tage.slice(0, 40).map(([k, t]) => {
+      const { w, e } = einheitVon(t);
+      const kz = kennzahlen(t, e);
+      const teile = [t.dau ? `${t.dau} Min.` : "", kz.vol ? `${tausend(kz.vol)} kg` : "", `${kz.fertig} Sätze`].filter(Boolean).join(" · ");
+      return el("button", { class: "eintrag", onclick: () => tagBlatt(k) },
+        el("span", {}, el("b", { text: e.n + (plan.w.length > 1 ? ` · W${w.nr}` : "") }), el("small", { text: teile })),
+        el("span", { class: "wert" }, el("small", { text: datumLang(t.d) })), ic("rechts"));
+    })));
+
+    const cis = Object.entries(buch.ci).sort((a, b) => b[0].localeCompare(a[0]));
+    if (cis.length) {
+      app.append(el("h2", { class: "abschnitt", text: "Wochen-Check-ins" }));
+      app.append(el("div", { class: "liste" }, cis.slice(0, 8).map(([d, c]) =>
+        el("div", { class: "eintrag", style: "grid-template-columns:1fr" }, el("span", {}, el("b", { text: datumLang(d) }), el("small", { text: checkinText(d, c).replace(/^Check-in [\d.]+: /, "") }))))));
+    }
+  }
+
+  function tagBlatt(k) {
+    const t = buch.tage[k];
+    if (!t) return;
+    const { w, e } = einheitVon(t);
+    const zeilen = Object.entries(t.u || {}).map(([i, u]) => {
+      const z = zusammenfassung(u, uebungVon(e, i, u));
+      return z ? el("div", { class: "zeile" }, el("b", { text: u.n + (u.alt ? " (Alternative)" : "") }), el("span", { text: z })) : null;
+    }).filter(Boolean);
+    blatt(datumLang(t.d), [
+      el("div", { class: "tagdetail" },
+        el("p", { text: e.n + (plan.w.length > 1 ? " · Woche " + w.nr : "") + (t.dau ? ` · ${t.dau} Min.` : ""), style: "text-align:center;margin:0 0 10px" }),
+        zeilen,
+        t.no ? el("div", { class: "zeile" }, el("b", { text: "Notiz" }), el("span", { text: t.no })) : null,
+        buch.morgen[t.d] !== undefined ? el("div", { class: "zeile" }, el("b", { text: "Schmerz am Morgen danach" }), el("span", { text: String(buch.morgen[t.d]) })) : null),
+      el("button", { class: "knopf hell", onclick: () => { blattZu(); gehe({ seite: "workout", akt: { d: t.d, w: t.w, s: t.s } }); } }, ic("stift"), "Bearbeiten"),
+      el("button", { class: "knopf hell", style: "color:var(--rot)", onclick: () => {
+        if (!confirm(`Eintrag vom ${datumText(t.d)} löschen?`)) return;
+        delete buch.tage[k]; buchSpeichern(); blattZu(); render();
+      } }, ic("loeschen"), "Löschen"),
+    ]);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Reiter „Praxis“
+  // ---------------------------------------------------------------------------
+  function praxisSeite() {
+    app.append(kopfzeile());
+    app.append(el("h1", { class: "gross", text: plan.c || "Therapie & Training" }));
+    app.append(el("div", { class: "unterzeile", text: plan.t + (plan.n ? " · für " + plan.n : "") }));
+    const auto = uebertragungAn() && zustimmung() === "ja";
+    app.append(el("h2", { class: "abschnitt", text: "Rückmeldung an die Praxis" }));
+    const karte = el("div", { class: "karte" });
+    if (auto) {
+      karte.append(el("div", { class: "notizkarte" }, el("span", { class: "zeichen", style: "background:var(--ok-weich);color:var(--ok)" }, ic("haken")),
+        el("div", {}, el("b", { text: "Automatische Übertragung ist an" }),
+          el("p", { text: "Deine Einträge gehen verschlüsselt an deine Praxis, sobald du etwas einträgst. Du musst nichts senden." }))),
+        el("div", { class: "uebertragung", id: "uebertragung" }),
+        el("button", { class: "knopf hell", onclick: senden }, ic("senden"), "Zusätzlich per WhatsApp senden"));
+    } else {
+      karte.append(el("div", { class: "notizkarte" }, el("span", { class: "zeichen" }, ic("senden")),
+        el("div", {}, el("b", { text: "Einträge senden" }),
+          el("p", { text: "Schick deine Einträge nach dem Training per WhatsApp an deine Praxis." }))),
+        el("button", { class: "knopf", onclick: senden }, ic("senden"), "An die Praxis senden"));
+      if (uebertragungAn() && zustimmung() === "nein") {
+        karte.append(el("button", { class: "textknopf", style: "margin-top:8px", text: "Doch automatisch übertragen",
+          onclick: () => { speicher.set("zustimmung." + plan.id, "ja"); render(); syncPlanen(true); } }));
+      }
+    }
+    app.append(karte);
+    erklaerung();
+    app.append(el("h2", { class: "abschnitt", text: "App" }));
+    app.append(el("div", { class: "liste" },
+      el("button", { class: "eintrag", onclick: popupZeigen }, el("span", {}, el("b", { text: "Auf den Startbildschirm legen" }), el("small", { text: "So öffnest du deinen Plan wie eine App" })), el("span"), ic("rechts")),
+      el("button", { class: "eintrag", onclick: rpeErklaeren }, el("span", {}, el("b", { text: "So trägst du ein" }), el("small", { text: "RPE und Schmerz erklärt" })), el("span"), ic("rechts"))));
+    app.append(el("footer", {}, plan.c || "Therapie & Training", el("br"), auto
+      ? "Deine Einträge sind auf diesem Gerät gespeichert und gehen verschlüsselt an deine Praxis."
+      : "Deine Einträge bleiben auf diesem Gerät."));
+  }
+
+  function erklaerung() {
+    if (!(plan.x || []).length && !plan.tp) return;
+    app.append(el("h2", { class: "abschnitt", text: "Wann ist ein Satz fertig?" }));
+    const box = el("div", { class: "karte erkl" });
+    for (const [h, p] of plan.x || []) { if (h) box.append(el("h3", { text: h })); box.append(el("p", { text: p })); }
+    if (plan.tp) box.append(el("h3", { text: "Tempo" }), el("p", { text: "Sekunden für Ablassen, Pause unten, Hochdrücken, Pause oben. „1-2-1-0“ heißt 1 s ablassen, 2 s unten halten, 1 s hoch, ohne Pause oben." }));
+    app.append(box);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Schmerz am Morgen danach und wöchentlicher Check-in
+  // ---------------------------------------------------------------------------
+  function skala(wert, beiWahl) {
+    const box = el("div", { class: "skala", role: "radiogroup" });
+    for (let n = 0; n <= 10; n++) {
+      box.append(el("button", { class: String(wert) === String(n) ? "an" : "", role: "radio", "aria-checked": String(String(wert) === String(n)), text: String(n),
+        onclick: () => { $$("button", box).forEach((b, k) => { b.classList.toggle("an", k === n); b.setAttribute("aria-checked", String(k === n)); }); beiWahl(n); } }));
+    }
+    return box;
+  }
+
+  function morgenKarte() {
+    const daten = [...new Set(Object.values(buch.tage).filter((t) => hatSaetze(t)).map((t) => t.d))].sort();
+    const h = heute();
+    const letzter = daten.filter((d) => d < h).pop();
+    if (!letzter || tageZwischen(letzter, h) > 2 || buch.morgen[letzter] !== undefined) return;
+    if (zustand.morgenSpaeter === letzter) return;
+    let wahl = null;
+    app.append(hinweisKarte("schmerz", "Wie ist dein Schmerz heute Morgen?", `Nach dem Training am ${datumLang(letzter)} – 0 = kein Schmerz, 10 = stärkster vorstellbarer.`, [
+      skala("", (n) => { wahl = n; }),
+      el("div", { class: "skala-text" }, el("span", { text: "kein" }), el("span", { text: "stärkster" })),
+      el("div", { class: "knopfreihe" },
+        el("button", { class: "knopf hell klein", text: "Später", onclick: () => { zustand.morgenSpaeter = letzter; render(); } }),
+        el("button", { class: "knopf klein", text: "Speichern", onclick: () => { if (wahl === null) { toast("Bitte einen Wert wählen."); return; } buch.morgen[letzter] = String(wahl); buchSpeichern(); render(); } })),
+    ]));
+  }
+
+  const FRAGEN = [
+    ["schmerz", "Wie stark waren deine Schmerzen im Alltag in den letzten 7 Tagen (im Durchschnitt)?", "kein Schmerz", "stärkster vorstellbarer"],
+    ["alltag", "Wie gut bist du in den letzten 7 Tagen im Alltag zurechtgekommen?", "gar nicht", "ohne Einschränkung"],
+    ["schlaf", "Wie gut hast du in den letzten 7 Tagen geschlafen?", "sehr schlecht", "sehr gut"],
+    ["zuversicht", "Wie zuversichtlich bist du, dass du deine Ziele erreichst?", "gar nicht", "völlig"],
+  ];
+  const fragen = () => [...FRAGEN, ...(plan.q || []).map((q) => ["q:" + q, q, "0", "10"])];
+  const FRAGE_KURZ = { schmerz: "Schmerz Alltag", alltag: "Alltag", schlaf: "Schlaf", zuversicht: "Zuversicht" };
+  const frageKurz = (k) => FRAGE_KURZ[k] || k.replace(/^q:/, "");
+  function checkinText(d, c) {
+    const teile = Object.entries(c.a || {}).map(([k, v]) => `${frageKurz(k)} ${v}/10`);
+    return `Check-in ${datumText(d)}: ${teile.join(" · ")}` + (c.no ? ` · „${c.no}“` : "");
+  }
+  function checkinFaellig() {
+    if (plan.ci === 0) return false;
+    if (plan.st && heute() < plan.st) return false;
+    const letzte = Object.keys(buch.ci).sort().pop();
+    if (letzte && tageZwischen(letzte, heute()) < 7) return false;
+    return speicher.get("ci-spaeter." + plan.id, "") !== heute();
+  }
+  function checkinKarte() {
+    if (!checkinFaellig()) return;
+    app.append(hinweisKarte("kalender", "Wochen-Check-in", "Dauert eine Minute und zeigt deiner Physiotherapie, wie es dir insgesamt geht.", [
+      el("div", { class: "knopfreihe" },
+        el("button", { class: "knopf hell klein", text: "Später", onclick: () => { speicher.set("ci-spaeter." + plan.id, heute()); render(); } }),
+        el("button", { class: "knopf klein", text: "Los geht's", onclick: checkinBlatt })),
+    ]));
+  }
+  function checkinBlatt() {
+    const antworten = {};
+    const inhalt = [];
+    for (const [k, text, links, rechts] of fragen()) {
+      inhalt.push(el("div", { class: "frage", text }), skala("", (n) => { antworten[k] = n; }),
+        el("div", { class: "skala-text" }, el("span", { text: links }), el("span", { text: rechts })));
+    }
+    const notiz = el("textarea", { placeholder: "Möchtest du noch etwas mitteilen? (optional)", style: "margin-top:16px" });
+    inhalt.push(notiz, el("button", { class: "knopf", text: "Check-in speichern", onclick: () => {
+      if (!Object.keys(antworten).length) { toast("Bitte beantworte mindestens eine Frage."); return; }
+      buch.ci[heute()] = { a: antworten, no: notiz.value.trim() || undefined };
+      buchSpeichern(); blattZu(); render(); toast("Danke! Check-in gespeichert.");
+    } }));
+    blatt("Wochen-Check-in", inhalt);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Automatische Übertragung (verschlüsselt, plan.sy = {u: Adresse, b: Postfach, k: Schlüssel})
+  // Verfahren wie wodl_krypto.py: AES-256-CTR + HMAC-SHA256, Schlüssel nur im #-Teil des Links.
+  // ---------------------------------------------------------------------------
+  // KRYPTO-ANFANG
+  const kr = {
+    b64(b) { let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); },
+    unb64(t) { return Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)); },
+    plus(...teile) { const n = teile.reduce((a, t) => a + t.length, 0), o = new Uint8Array(n); let i = 0; for (const t of teile) { o.set(t, i); i += t.length; } return o; },
+    async schluessel(k) {
+      const roh = kr.unb64(k), te = new TextEncoder();
+      const enc = await crypto.subtle.digest("SHA-256", kr.plus(te.encode("wodl-enc"), roh));
+      const mac = await crypto.subtle.digest("SHA-256", kr.plus(te.encode("wodl-mac"), roh));
+      return {
+        enc: await crypto.subtle.importKey("raw", enc, { name: "AES-CTR" }, false, ["encrypt"]),
+        mac: await crypto.subtle.importKey("raw", mac, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]),
+      };
+    },
+    async verschluesseln(obj, k, box) {
+      const s = await kr.schluessel(k);
+      let roh = new TextEncoder().encode(JSON.stringify(obj)), art = 0;
+      if (typeof CompressionStream !== "undefined") {
+        try {
+          const strom = new Blob([roh]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+          roh = new Uint8Array(await new Response(strom).arrayBuffer()); art = 1;
+        } catch (e) { art = 0; roh = new TextEncoder().encode(JSON.stringify(obj)); }
+      }
+      const zaehler = crypto.getRandomValues(new Uint8Array(16));
+      const geheim = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CTR", counter: zaehler, length: 64 }, s.enc, roh));
+      const kopf = kr.plus(new Uint8Array([art]), zaehler);
+      const tag = new Uint8Array(await crypto.subtle.sign("HMAC", s.mac, kr.plus(kopf, geheim, new TextEncoder().encode(box))));
+      return "1." + kr.b64(kr.plus(kopf, geheim, tag));
+    },
+  };
+  // KRYPTO-ENDE
+
+  const uebertragungAn = () => !!(plan.sy && plan.sy.u && plan.sy.b && plan.sy.k && window.crypto && crypto.subtle);
+  const zustimmung = () => speicher.get("zustimmung." + plan.id, "");
+  function geraet() {
+    let g = speicher.get("geraet", "");
+    if (!g) { g = kr.b64(crypto.getRandomValues(new Uint8Array(18))); speicher.set("geraet", g); }
+    return g;
+  }
+  let syncTimer = null, syncLaeuft = false, syncNochmal = false;
+  function syncPlanen(sofort) {
+    if (!uebertragungAn() || zustimmung() !== "ja") return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(syncJetzt, sofort ? 0 : 1500);
+  }
+  async function syncJetzt(beimVerlassen) {
+    if (!uebertragungAn() || zustimmung() !== "ja") return;
+    if (syncLaeuft) { syncNochmal = true; return; }
+    const st = speicher.get("sync." + plan.sy.b, {});
+    const daten = rueckDaten([], true);
+    const fingerabdruck = JSON.stringify(daten);
+    if (st.gesperrt) { syncAnzeigen(); return; }
+    if (st.fa === fingerabdruck && st.ok) { syncAnzeigen(); return; }
+    syncLaeuft = true;
+    syncAnzeigen("laeuft");
+    try {
+      const inhalt = await kr.verschluesseln(daten, plan.sy.k, plan.sy.b);
+      const r = await fetch(plan.sy.u.replace(/\/$/, "") + "/box/" + plan.sy.b + "/" + geraet(),
+        { method: "PUT", body: inhalt, headers: { "Content-Type": "text/plain" }, keepalive: !!beimVerlassen && inhalt.length < 60000 });
+      if (r.status === 410) speicher.set("sync." + plan.sy.b, { ...st, gesperrt: true });
+      else if (!r.ok) throw new Error("Status " + r.status);
+      else speicher.set("sync." + plan.sy.b, { ok: Date.now(), fa: fingerabdruck });
+    } catch (e) {
+      speicher.set("sync." + plan.sy.b, { ...st, fehler: Date.now(), fa: st.ok ? st.fa : "" });
+    }
+    syncLaeuft = false;
+    syncAnzeigen();
+    if (syncNochmal) { syncNochmal = false; syncPlanen(); }
+  }
+  function syncText() {
+    const st = speicher.get("sync." + plan.sy.b, {});
+    if (st.gesperrt) return ["fehler", "Dieser Link ist nicht mehr aktiv. Bitte frag in der Praxis nach dem neuen Link."];
+    if (syncLaeuft) return ["warte", "Wird an die Praxis übertragen …"];
+    const fa = JSON.stringify(rueckDaten([], true));
+    if (st.ok && st.fa === fa) {
+      const min = Math.round((Date.now() - st.ok) / 60000);
+      const wann = min < 1 ? "gerade eben" : min < 60 ? `vor ${min} Min.` : new Date(st.ok).toLocaleString("de-AT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      return ["ok", `Bei deiner Praxis angekommen (${wann})`];
+    }
+    if (st.fehler && st.fehler > (st.ok || 0)) return ["warte", "Noch nicht übertragen (keine Verbindung). Wird automatisch nachgeholt."];
+    return ["warte", "Wird gleich übertragen …"];
+  }
+  function syncAnzeigen() {
+    if (!plan || !uebertragungAn()) return;
+    const [art, text] = syncText();
+    for (const box of $$("#uebertragung")) {
+      box.className = "uebertragung " + art;
+      box.textContent = "";
+      box.append(el("i"), el("span", { text }));
+    }
+  }
+  function zustimmungKarte() {
+    if (!uebertragungAn() || zustimmung()) return;
+    const praxis = plan.c || "deine Praxis";
+    app.append(hinweisKarte("senden", "Einträge automatisch an die Praxis schicken?",
+      `Deine Einträge (Sätze, Gewichte, Schmerz, Notizen) werden verschlüsselt übertragen, damit ${praxis} sie sehen kann. ` +
+      "Lesen kann sie nur die Praxis; der Speicherdienst sieht nur unlesbare Daten. Du kannst stattdessen auch selbst per WhatsApp senden.", [
+        el("button", { class: "knopf", text: "Ja, automatisch übertragen", onclick: () => { speicher.set("zustimmung." + plan.id, "ja"); render(); syncPlanen(true); } }),
+        el("button", { class: "knopf hell", text: "Nein, ich sende selbst", onclick: () => { speicher.set("zustimmung." + plan.id, "nein"); render(); } }),
+      ]));
+  }
+
+  // ---------------------------------------------------------------------------
+  // An die Praxis senden
+  // ---------------------------------------------------------------------------
+  function sendeText() {
+    const seit = speicher.get("gesendet." + plan.id, "");
+    let tage = Object.values(buch.tage).filter((t) => Object.values(t.u || {}).some((u) => zusammenfassung(u)) || t.no);
+    const neu = tage.filter((t) => !seit || t.d > seit);
+    if (neu.length) tage = neu;
+    tage.sort((a, b) => a.d.localeCompare(b.d));
+    const checkins = Object.entries(buch.ci).filter(([d]) => !seit || d > seit).sort((a, b) => a[0].localeCompare(b[0]));
+    const z = [`Trainingstagebuch${plan.n ? " · " + plan.n : ""}`, plan.t, ""];
+    for (const t of tage) {
+      const { w, e } = einheitVon(t);
+      z.push(`${datumText(t.d)} · ${e.n}${plan.w.length > 1 ? " (Woche " + w.nr + ")" : ""}${t.dau ? ` · ${t.dau} Min.` : ""}`);
+      for (const [i, u] of Object.entries(t.u || {})) {
+        const s = zusammenfassung(u, uebungVon(e, i, u));
+        if (s) z.push(`${u.n}${u.alt ? " (Alternative)" : ""}: ${s}`);
+      }
+      if (t.no) z.push(`Notiz: ${t.no}`);
+      if (buch.morgen[t.d] !== undefined) z.push(`Schmerz am Morgen danach: NRS ${buch.morgen[t.d]}`);
+      z.push("");
+    }
+    for (const [d, c] of checkins) z.push(checkinText(d, c), "");
+    const daten = [...tage.map((t) => t.d), ...checkins.map(([d]) => d)].sort();
+    return { text: z.join("\n").trim(), bis: daten.length ? daten[daten.length - 1] : "", tage };
+  }
+
+  // Rückkanal: dieselben Einträge maschinenlesbar, damit WODL sie übernehmen kann.
+  // s = [[kg, wdh], …] (nur abgehakte Sätze); sr/sz = RPE/Schmerz pro Satz (gleiche Reihenfolge);
+  // rpe = RPE des letzten Satzes, nrs = höchster Schmerz (für ältere WODL-Auswertungen).
+  function rueckDaten(neueTage, alle) {
+    const ab = alle ? "0000-00-00" : plusTage(heute(), -28);
+    const tage = Object.values(buch.tage).filter((t) => t.d >= ab || neueTage.includes(t));
+    const tageDaten = tage.filter((t) => hatSaetze(t) || t.no || Object.values(t.u || {}).some((u) => zusammenfassung(u))).map((t) => {
+      const { w, e } = einheitVon(t);
+      const u = {};
+      for (const [i, x] of Object.entries(t.u || {})) {
+        const ue = uebungVon(e, i, x) || {};
+        const fertig = okSaetze(x);
+        const saetze = fertig.map((y) => [y.kg === undefined || y.kg === "" ? null : Number(y.kg), y.r === "" || y.r === undefined ? null : Number(y.r)]);
+        const sr = fertig.map((y) => nummer(y.rpe)), sz = fertig.map((y) => nummer(y.sz));
+        const au = ue.au ? { k: ue.au.length } : null;
+        if (au) { for (const f of ["km", "min", "hf"]) if (x[f] !== undefined && x[f] !== "") au[f] = Number(x[f]); }
+        const rpe = nummer(x.rpe) ?? [...sr].reverse().find((v) => v !== null) ?? null;
+        const szWerte = sz.filter((v) => v !== null);
+        const nrs = nummer(x.nrs) !== null ? Math.max(nummer(x.nrs), ...szWerte) : szWerte.length ? Math.max(...szWerte) : null;
+        if (!saetze.length && rpe === null && nrs === null && !(au && (au.km || au.min))) continue;
+        u[i] = { n: x.n, s: saetze };
+        if (au) u[i].au = au;
+        if (ue.dz) u[i].p = ue.dz;
+        if (x.alt) u[i].alt = x.alt;
+        if (ue.z) u[i].z = ue.z;
+        if (rpe !== null) u[i].rpe = rpe;
+        if (nrs !== null) u[i].nrs = nrs;
+        if (sr.some((v) => v !== null)) u[i].sr = sr;
+        if (szWerte.length) u[i].sz = sz;
+      }
+      const r = { d: t.d, w: t.w, wn: w.nr, s: t.s, e: e.n, u };
+      if (t.no) r.no = t.no;
+      if (t.dau) r.dau = t.dau;
+      return r;
+    });
+    const morgen = {}, ci = {};
+    for (const [d, v] of Object.entries(buch.morgen)) if (alle || d >= plusTage(ab, -1)) morgen[d] = Number(v);
+    for (const [d, c] of Object.entries(buch.ci)) if (alle || d >= plusTage(ab, -56)) ci[d] = c;
+    return { v: 1, id: plan.id, t: plan.t, n: plan.n || "", tage: tageDaten, morgen, ci };
+  }
+
+  async function codePacken(obj) {
+    const roh = new TextEncoder().encode(JSON.stringify(obj));
+    let bytes = roh, art = "WODL0:";
+    if ("CompressionStream" in window) {
+      try {
+        const strom = new Blob([roh]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+        bytes = new Uint8Array(await new Response(strom).arrayBuffer());
+        art = "WODL1:";
+      } catch (e) { bytes = roh; art = "WODL0:"; }
+    }
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return art + btoa(bin).replace(/=+$/, "");
+  }
+
+  async function senden() {
+    const { text, bis, tage } = sendeText();
+    if (!bis) { toast("Es gibt noch keine Einträge zum Senden."); return; }
+    let voll = text;
+    try { voll += "\n\nCode für die Praxis (bitte nicht ändern):\n" + await codePacken(rueckDaten(tage)); } catch (e) {}
+    const fertig = () => { speicher.set("gesendet." + plan.id, bis); toast("Zum Senden geöffnet"); };
+    if (navigator.share) {
+      try { await navigator.share({ text: voll }); fertig(); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    const tel = (plan.tel || "").replace(/[^\d]/g, "");
+    location.href = (tel ? `https://wa.me/${tel}` : "https://wa.me/") + "?text=" + encodeURIComponent(voll);
+    fertig();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Pop-up: Zum Home-Bildschirm
+  // ---------------------------------------------------------------------------
+  let installEreignis = null;
+  window.addEventListener("beforeinstallprompt", (ev) => { ev.preventDefault(); installEreignis = ev; const k = $("#install-jetzt"); if (k) k.hidden = false; });
+
+  const SYM_TEILEN = '<svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="#1A6AFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V2M5 6l4-4 4 4"/><path d="M6 9H3v11h12V9h-3"/></svg>';
+  const SYM_MENU = '<svg width="6" height="20" viewBox="0 0 6 20" fill="#1A6AFF"><circle cx="3" cy="3" r="2"/><circle cx="3" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>';
+
+  function anleitung() {
+    const li = (html) => { const n = el("li"); n.innerHTML = html; return n; };
+    if (inApp) {
+      return [el("p", { text: "Die Seite ist gerade in einer App (z. B. WhatsApp) geöffnet. Dort kann sie nicht gespeichert werden." }),
+        el("ol", {}, istIOS
+          ? [li(`Tippe auf ${'<span class="sym">' + SYM_TEILEN + "</span>"} oder auf <b>…</b> und wähle <b>„In Safari öffnen“</b>.`), li("Dann erscheint diese Anleitung in Safari noch einmal.")]
+          : [li(`Tippe oben rechts auf ${'<span class="sym">' + SYM_MENU + "</span>"} und wähle <b>„In Chrome öffnen“</b> bzw. <b>„Im Browser öffnen“</b>.`), li("Dann erscheint diese Anleitung dort noch einmal.")])];
+    }
+    if (istIOS) {
+      return [el("ol", {}, [
+        li(`Tippe unten (bzw. oben) auf das Teilen-Symbol <span class="sym">${SYM_TEILEN}</span>.`),
+        li("Scrolle nach unten und tippe auf <b>„Zum Home-Bildschirm“</b>."),
+        li("Tippe oben rechts auf <b>„Hinzufügen“</b>."),
+        li("Schließe Safari und öffne den Trainingsplan ab jetzt über das neue Symbol <b>„Training“</b>."),
+      ]), el("div", { class: "wichtig", text: "Wichtig: Trag deine Werte erst ein, wenn du die Seite über das Symbol geöffnet hast. Einträge in Safari erscheinen dort nicht." })];
+    }
+    const knopf = el("button", { class: "knopf", id: "install-jetzt", hidden: !installEreignis, text: "Jetzt zum Startbildschirm hinzufügen",
+      onclick: async () => { if (!installEreignis) return; installEreignis.prompt(); const r = await installEreignis.userChoice; if (r.outcome === "accepted") popupZu(true); } });
+    return [knopf, el("ol", {}, [
+      li(`Tippe oben rechts auf <span class="sym">${SYM_MENU}</span>.`),
+      li("Wähle <b>„Zum Startbildschirm hinzufügen“</b> oder <b>„App installieren“</b>."),
+      li("Bestätige mit <b>„Hinzufügen“</b> bzw. <b>„Installieren“</b>."),
+      li("Öffne den Trainingsplan ab jetzt über das neue Symbol <b>„Training“</b>."),
+    ])];
+  }
+
+  function popupZu(erledigt) {
+    blattZu();
+    if (erledigt) speicher.set("hinweis." + plan.id, "erledigt");
+    else if (!speicher.get("hinweis." + plan.id, "")) speicher.set("hinweis." + plan.id, "spaeter");
+    render();
+  }
+
+  function popupZeigen() {
+    const s = blatt("Als App speichern", [el("div", { class: "popup" },
+      el("p", { text: "So hast du deinen Trainingsplan wie eine App immer griffbereit, und deine Einträge bleiben sicher gespeichert.", style: "margin-top:0" }),
+      anleitung(),
+      inApp ? null : el("button", { class: "knopf", text: "Erledigt", onclick: () => popupZu(true) }),
+      el("button", { class: "knopf hell", text: inApp ? "Schließen" : "Später", onclick: () => popupZu(false) }))], () => popupZu(false));
+    return s;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Start
+  // ---------------------------------------------------------------------------
+  async function start() {
+    const geladen = await planLaden();
+    manifestSetzen(geladen && !geladen.fehler ? geladen : null);
+    if (!geladen || geladen.fehler) {
+      app.append(el("div", { class: "leer" }, el("img", { src: "icon-192.png", alt: "", style: "width:64px;height:64px;border-radius:16px;margin-bottom:12px" }),
+        el("h2", { text: geladen ? "Plan konnte nicht geöffnet werden" : "Kein Trainingsplan geladen" }),
+        el("p", { text: geladen ? geladen.fehler : "Öffne den Link aus der Nachricht deiner Physiotherapie." })));
+      return;
+    }
+    plan = geladen;
+    document.title = `${plan.t} · Training`;
+    buch = speicher.get(buchKey(), null) || { tage: {}, morgen: {} };
+    buch.tage = buch.tage || {}; buch.morgen = buch.morgen || {}; buch.ci = buch.ci || {};
+    const ansicht = speicher.get("ansicht." + plan.id, {});
+    zustand = { tab: ["training", "aktivitaet", "praxis"].includes(ansicht.tab) ? ansicht.tab : "training", seite: null,
+                woche: Math.min(ansicht.woche || 0, plan.w.length - 1), tag: heute(), akt: null };
+    // Läuft noch ein Workout von heute? Dann dort weitermachen.
+    const l = laeuft();
+    const lt = l && buch.tage[tagKey(l.d, l.w, l.s)];
+    if (l && lt && !lt.fz && plan.w[l.w] && plan.w[l.w].e[l.s]) {
+      if (tageZwischen(l.d, heute()) <= 0 && Date.now() - (lt.st || 0) < 6 * 3600 * 1000) { zustand.seite = "workout"; zustand.akt = l; }
+    } else if (l) speicher.weg("laeuft." + plan.id);
+    render();
+    if (!istStandalone() && !speicher.get("hinweis." + plan.id, "")) popupZeigen();
+    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+    syncPlanen(true);
+    window.addEventListener("online", () => syncPlanen(true));
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { clearTimeout(syncTimer); syncJetzt(true); } else { syncAnzeigen(); ticken(); } });
+    setInterval(ticken, 1000);
+    setInterval(syncAnzeigen, 60000);
+  }
+  start();
+})();
+</script>
+</body>
+</html>
